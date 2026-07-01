@@ -1,0 +1,30 @@
+﻿  Scoreboard.cpp
+  Settings.cpp
+  imgui_impl_glfw.cpp
+  imgui_impl_opengl3.cpp
+  imgui.cpp
+  imgui_demo.cpp
+  imgui_draw.cpp
+  imgui_tables.cpp
+  imgui_widgets.cpp
+  KeyboardController.cpp
+  MouseController.cpp
+  Collider.cpp
+  CollisionManager.cpp
+  Entity2D.cpp
+  Entity3D.cpp
+  IDGenerator.cpp
+  LevelOfDetails.cpp
+  Mesh.cpp
+  MeshBuilder.cpp
+  SpriteAnimation.cpp
+  Generating Code...
+  Compiling...
+  ShaderManager.cpp
+  ImageLoader.cpp
+  LoadOBJ.cpp
+  FPSCounter.cpp
+  StopWatch.cpp
+  TimeOfTheDay.cpp
+  Generating Code...
+  Library.vcxproj -> C:\Users\OI HIROMI\Downloads\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\Debug\Library.lib

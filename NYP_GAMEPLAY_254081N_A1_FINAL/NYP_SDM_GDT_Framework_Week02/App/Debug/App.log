@@ -1,0 +1,9 @@
+﻿  Scene2D.cpp
+C:\Users\OI HIROMI\Downloads\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2D.cpp(63,20): warning C4018: '<': signed/unsigned mismatch
+C:\Users\OI HIROMI\Downloads\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2D.cpp(629,20): warning C4018: '<': signed/unsigned mismatch
+C:\Users\OI HIROMI\Downloads\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2D.cpp(731,13): warning C4244: 'initializing': conversion from 'double' to 'int', possible loss of data
+C:\Users\OI HIROMI\Downloads\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2D.cpp(734,13): warning C4244: 'initializing': conversion from 'double' to 'int', possible loss of data
+C:\Users\OI HIROMI\Downloads\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2D.cpp(1504,20): warning C4018: '<': signed/unsigned mismatch
+  App.vcxproj -> C:\Users\OI HIROMI\Downloads\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\Debug\App.exe
+  'pwsh.exe' is not recognized as an internal or external command,
+  operable program or batch file.
