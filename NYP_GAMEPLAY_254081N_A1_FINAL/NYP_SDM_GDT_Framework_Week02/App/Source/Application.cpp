@@ -29,10 +29,10 @@ using namespace std;
 
 #include "Scene2D/SceneStart.h"
 #include "Scene2D/Scene2D.h"
-
+#include "Scene2D/Scene2.h"
 CScene2D* pScene2D = NULL;
 SceneStart* pSceneStart = NULL;
-
+CScene2* pScene2 = NULL;
 // Include filesystem
 #include "System\filesystem.h"
 
@@ -338,7 +338,29 @@ void Application::Run(void)
 			}
 
 		}
-	
+		else if (start2 == true)
+		{
+			if (pScene2 == NULL)
+			{
+				pScene2 = CScene2::GetInstance();
+
+				if (pScene2->Init() == false)
+				{
+					cout << "Application::Run() - Unable to initialise CScene2";
+					break;
+				}
+			}
+
+			pScene2->PreRender();
+			pScene2->Render();
+			pScene2->PostRender();
+
+			if (pScene2->Update(dElapsedTime) == false)
+			{
+				break;
+			}
+
+		}
 
 
 
@@ -416,7 +438,10 @@ void Application::Destroy(void)
 		pSceneStart->Destroy();
 		pSceneStart = NULL;
 	}
-
+	if (pScene2) {
+		pScene2->Destroy();
+		pScene2 = NULL;
+	}
 	// Destory the ShaderManager
 	CShaderManager::GetInstance()->Destroy();
 

@@ -1,0 +1,15 @@
+.vs/
+Debug/
+Release/
+App/Debug/
+App/Release/
+Library/Debug/
+Library/Release/
+*.obj
+*.pdb
+*.ilk
+*.idb
+*.tlog
+*.log
+*.recipe
+*.lastbuildstate

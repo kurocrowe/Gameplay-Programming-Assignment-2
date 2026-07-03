@@ -62,11 +62,16 @@ public:
 	bool restarted = false;
 	bool bShowCrafting = false;
 	bool bSwordEquipped = false;
+	float GetEquippedSwordDamage(void) const;
+	void ResetEquippedWeapon(void);
 
 protected:
 	// Constructor
 	CScene2D(void);
 	void RenderCraftingScreen(void);
+	void RenderShopScreen(void);
+	void UpdateGipsyNPC(const double dElapsedTime);
+	void RenderGipsyNPC(void);
 	bool showYellow = false;
 	bool showYellow2 = false;
 	bool showYellow3 = false;
@@ -159,6 +164,30 @@ protected:
 	std::vector<CEnemy2D*> enemyList;
 	int iCurrentSkill = -1;
 	int iCraftSlots[9] = { 0 };
+	bool bShowShop = false;
+	int iEquippedSwordTier = 0;
+
+	enum class GipsyFSMState
+	{
+		IDLE,
+		PLAYER_NEAR,
+		SHOP_OPEN,
+		CHEST_OPEN
+	};
+
+	GipsyFSMState eGipsyState = GipsyFSMState::IDLE;
+	glm::vec2 vec2GipsyPosition = glm::vec2(0.0f);
+	float fGipsyBobTimer = 0.0f;
+	float fGipsyInteractRange = 95.0f;
+	CMesh* pGipsyMesh = NULL;
+	unsigned int iGipsyTexture = 0;
+	unsigned int iGipsyIdleTextures[4] = { 0 };
+	unsigned int iGipsyNearTextures[4] = { 0 };
+	unsigned int iGipsyShopTextures[4] = { 0 };
+	unsigned int iGipsyChestOpenTextures[4] = { 0 };
+	int iGipsyFrame = 0;
+	float fGipsyFrameTimer = 0.0f;
+	float fGipsyChestOpenTimer = 0.0f;
 	// Keyboard Controller singleton instance
 	CKeyboardController* pKeyboardController;
 	// Mouse Controller singleton instance

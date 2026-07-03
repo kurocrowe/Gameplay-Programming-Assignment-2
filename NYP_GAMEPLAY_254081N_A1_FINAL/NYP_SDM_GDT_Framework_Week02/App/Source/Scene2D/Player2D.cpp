@@ -293,7 +293,7 @@ bool CPlayer2D::Update(const double dElapsedTime)
 			vec2MovementVelocity.x = 0.0f;
 		}
 	}
-	if (fKnockbackTimer <= 0.0f)
+	/*if (fKnockbackTimer <= 0.0f)
 	{
 		if (pKeyboardController->IsKeyDown(GLFW_KEY_W) &&
 			pKeyboardController->IsKeyDown(GLFW_KEY_S))
@@ -314,7 +314,7 @@ bool CPlayer2D::Update(const double dElapsedTime)
 			if (cPhysics2D.GetVerticalStatus() == CPhysics2D::VERTICALSTATUS::IDLE)
 				cPhysics2D.SetVerticalStatus(CPhysics2D::VERTICALSTATUS::WALK);
 		}
-	}
+	}*/
 
 	if (fKnockbackTimer <= 0.0f &&
 		pKeyboardController->IsKeyPressed(GLFW_KEY_SPACE))
