@@ -207,6 +207,20 @@ bool CMap2D::Init(const unsigned int uiNumLevels,
 		MapOfTextureIDs.insert(pair<int, int>(101, iTextureID));
 	}
 
+
+	
+
+	
+	iTextureID = CImageLoader::GetInstance()->LoadTextureGetID("Image/ladder.png", true);
+	if (iTextureID == 0)
+	{
+		cout << "Unable to load Image/ladder.png" << endl;
+		return false;
+	}
+	else
+	{
+		MapOfTextureIDs.insert(pair<int, int>(105, iTextureID));
+	}
 	return true;
 }
 
@@ -217,6 +231,9 @@ bool CMap2D::Init(const unsigned int uiNumLevels,
 */
 bool CMap2D::Update(const double dElapsedTime)
 {
+	
+
+
 	return true;
 }
 
@@ -404,7 +421,7 @@ bool CMap2D::GetTileIndexAtPosition(const glm::vec2 vec2Position, int& iTileInde
 	if (GetTileIndexYAtPosition(vec2Position, iTileIndexEndY) == false)
 		return false;
 
-	return true;
+return true;
 }
 
 /**
@@ -427,7 +444,7 @@ bool CMap2D::GetTileIndexXAtPosition(const glm::vec2 vec2Position, int& iTileInd
 	//if (temp2 > 0.5f)
 	//	iTileIndexEndX++;
 
-	return true;
+return true;
 }
 
 /**
@@ -446,7 +463,7 @@ bool CMap2D::GetTileIndexYAtPosition(const glm::vec2 vec2Position, int& iTileInd
 	// ❗ NO INVERSION HERE
 	iTileIndexEndY = (int)(vec2Position.y / vec2TileSize.y);
 
-	return true;
+return true;
 }
 
 
@@ -523,7 +540,7 @@ bool CMap2D::LoadMap(string filename, const unsigned int uiCurLevel)
 		}
 	}
 
-	return true;
+return true;
 }
 
 /**
@@ -545,7 +562,7 @@ bool CMap2D::SaveMap(string filename, const unsigned int uiCurLevel)
 	// Save the rapidcsv::Document to a file
 	doc.Save(FileSystem::getPath(filename).c_str());
 
-	return true;
+return true;
 }
 
 /**

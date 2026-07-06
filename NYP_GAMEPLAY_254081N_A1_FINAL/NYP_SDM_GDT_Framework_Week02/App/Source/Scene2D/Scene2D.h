@@ -36,6 +36,7 @@
 // Include Mouse controller
 #include "Inputs\MouseController.h"
 #include "Enemy2D.h"
+#include "Beetle2D.h"
 #include "GUI_Scene2D.h"
 
 
@@ -102,12 +103,12 @@ protected:
 	unsigned int iTextureID4;
 	unsigned int iTextureID5;
 	// =====================================================
-// ⚔️ MOVESET VARIABLES
+// âš”ï¸ MOVESET VARIABLES
 // Put inside Player2D.h
 // =====================================================
 
 // =========================================
-// 🧨 PROJECTILES
+// ðŸ§¨ PROJECTILES
 // =========================================
 	struct Projectile
 	{
@@ -121,13 +122,13 @@ protected:
 	float fProjectileCooldown = 0.0f;
 	float fBlitzSpeed;
 	// =========================================
-	// 🪽 GLIDE
+	// ðŸª½ GLIDE
 	// =========================================
 	bool bGliding = false;
 
 
 	// =========================================
-	// ⚡ BLITZ
+	// âš¡ BLITZ
 	// =========================================
 	bool bBlitz = false;
 
@@ -135,7 +136,7 @@ protected:
 
 
 	// =========================================
-	// 🪝 GRAPPLE
+	// ðŸª GRAPPLE
 	// =========================================
 	bool bGrappling = false;
 
@@ -145,7 +146,7 @@ protected:
 
 	glm::vec2 vec2PendingGrapple;
 	// =========================================
-	// 👻 PHANTOM
+	// ðŸ‘» PHANTOM
 	// =========================================
 	bool bPhantom = false;
 
@@ -155,13 +156,14 @@ protected:
 	unsigned int iGlideTexture;
 	CMesh* pGlideMesh;
 	// =========================================
-	// ⚔️ SKILL ICONS
+	// âš”ï¸ SKILL ICONS
 	// =========================================
 	bool bEnemyVisible = true;
 	CPhysics2D cPhysics2D;
 	CMesh* pLineMesh;
 	int enemyDied = 0;
 	std::vector<CEnemy2D*> enemyList;
+	std::vector<CBeetle2D*> beetleList;
 	int iCurrentSkill = -1;
 	int iCraftSlots[9] = { 0 };
 	bool bShowShop = false;
@@ -195,25 +197,11 @@ protected:
 	CGUI_Scene2D* pGUI_Scene2D;
 	bool bGameOver = false;
 	bool bYouWin = false;
-
-	bool bBossActive = false;
-	bool bBossDead = false;
-	glm::vec2 vec2BossPosition;
-	glm::vec2 vec2BossVelocity;
-	float fBossHealth = 100.0f;
-	float fBossAttackCooldown = 2.0f;
-	float fBossAttackTimer = 1.5f;
-	float fBossDamageCooldown = 1.0f;
-	float fBossDamageTimer = 0.0f;
-
 	float fBridgeBuildTimer = 0.0f;
 	int iBridgeBuilt = 0;
 	int iBridgeRow = 4;
 	int iBridgeStartCol = 4;
 	int iBridgeEndCol = 26;
-
-	CMesh* pBossMesh;
-	unsigned int iBossTexture;
 	glm::vec2 vec2KeyPosition;
 	bool bKeyActive = true;
 	CMesh* pKeyMesh;

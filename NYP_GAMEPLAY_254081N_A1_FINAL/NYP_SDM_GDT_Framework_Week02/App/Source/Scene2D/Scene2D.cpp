@@ -28,7 +28,7 @@ CScene2D::CScene2D(void)
 	, pPlayer2D(NULL)
 	, pKeyboardController(NULL)
 	, pMouseController(NULL)
-	
+
 	, pKeyMesh(NULL)
 	, iKeyTexture(0)
 {
@@ -88,12 +88,12 @@ bool CScene2D::Init(void)
 	// In Scene2D.cpp INIT()
 	const glm::vec2 enemySpawnPositions[] =
 	{
-		glm::vec2(135.0f, 415.0f),
-		glm::vec2(255.0f, 455.0f),
-		glm::vec2(385.0f, 385.0f),
-		glm::vec2(520.0f, 455.0f),
-		glm::vec2(665.0f, 415.0f),
-		glm::vec2(720.0f, 520.0f)
+		glm::vec2(145.0f, 262.5f),
+		glm::vec2(340.0f, 262.5f),
+		glm::vec2(545.0f, 262.5f),
+		glm::vec2(210.0f, 262.5f),
+		glm::vec2(565.0f, 337.5f),
+		glm::vec2(730.0f, 462.5f)
 	};
 	const int enemySpawnCount = sizeof(enemySpawnPositions) / sizeof(enemySpawnPositions[0]);
 
@@ -111,6 +111,29 @@ bool CScene2D::Init(void)
 		for (int i = 0; i < (int)enemyList.size(); i++)
 			enemyList[i]->Reset(enemySpawnPositions[i % enemySpawnCount]);
 	}
+	const glm::vec2 beetleSpawnPositions[] =
+	{
+		glm::vec2(170.0f, 255.0f),
+		glm::vec2(395.0f, 355.0f),
+		glm::vec2(635.0f, 455.0f)
+	};
+	const int beetleSpawnCount = sizeof(beetleSpawnPositions) / sizeof(beetleSpawnPositions[0]);
+	if (beetleList.empty())
+	{
+		for (int i = 0; i < beetleSpawnCount; i++)
+		{
+			CBeetle2D* beetle = new CBeetle2D();
+						if (!beetle->Init(beetleSpawnPositions[i], glm::vec2(120.0f, 70.0f)))
+				std::cout << "Beetle failed to initialise at spawn " << i << std::endl;
+			beetleList.push_back(beetle);
+		}
+	}
+	else
+	{
+		for (int i = 0; i < (int)beetleList.size(); i++)
+			beetleList[i]->Reset(beetleSpawnPositions[i % beetleSpawnCount], glm::vec2(120.0f, 70.0f));
+	}
+	
 	restarted = true;
 
 	pLineTexture = CImageLoader::GetInstance()->LoadTextureGetID("Image/grapple.tga", true);
@@ -143,7 +166,7 @@ bool CScene2D::Init(void)
 	}
 	pMap2D->SetMapInfo(5, 10, 50, true);
 	std::cout << "Bomb at (5,10): " << pMap2D->GetMapInfo(5, 10) << std::endl;
-	pMap2D->SetMapInfo(6, 12, 50, true);
+	
 	// Load the map into an array
 	if (pMap2D->LoadMap("Maps/DX1227_Map_Level_02.csv", 1) == false)
 	{
@@ -169,30 +192,39 @@ bool CScene2D::Init(void)
 		if (pMap2D->GetMapInfo(tile.x, tile.y, false) == 0 || tile.z == 105)
 			pMap2D->SetMapInfo(tile.x, tile.y, tile.z, false);
 	}
+	for (int row = 16; row <= 19; ++row)
+		pMap2D->SetMapInfo(row, 4, 105, false);
+	for (int row = 13; row <= 16; ++row)
+		pMap2D->SetMapInfo(row, 14, 105, false);
+	for (int row = 10; row <= 13; ++row)
+		pMap2D->SetMapInfo(row, 23, 105, false);
+	for (int row = 7; row <= 10; ++row)
+		pMap2D->SetMapInfo(row, 8, 105, false);
+	for (int row = 3; row <= 7; ++row)
+		pMap2D->SetMapInfo(row, 29, 105, false);
+	bYouWin = false;
+	bGameOver = false;
 
-	for (int col = 3; col <= 28; ++col)
-		pMap2D->SetMapInfo(22, col, 100, false);
-	for (int col = 5; col <= 12; ++col)
-		pMap2D->SetMapInfo(15, col, 100, false);
-	for (int col = 18; col <= 27; ++col)
-		pMap2D->SetMapInfo(15, col, 100, false);
-	for (int col = 2; col <= 8; ++col)
-		pMap2D->SetMapInfo(10, col, 100, false);
-	for (int col = 12; col <= 20; ++col)
-		pMap2D->SetMapInfo(8, col, 100, false);
-	for (int col = 23; col <= 30; ++col)
-		pMap2D->SetMapInfo(10, col, 100, false);
-	for (int row = 16; row <= 21; ++row)
+	iBridgeBuilt = 0;
+	fBridgeBuildTimer = 0.0f;
+	for (int col = iBridgeStartCol; col <= iBridgeEndCol; ++col)
 	{
-		pMap2D->SetMapInfo(row, 0, 100, false);
-		pMap2D->SetMapInfo(row, 31, 100, false);
+		pMap2D->SetMapInfo(iBridgeRow, col, 100, true);
+		iBridgeBuilt++;
 	}
 
-	
-	bGameOver = false;
-	
-
-
+	vec2KeyPosition = glm::vec2(
+		30.0f * pMap2D->GetTileSize().x + pMap2D->GetTileHalfSize().x,
+		5.0f * pMap2D->GetTileSize().y + pMap2D->GetTileHalfSize().y
+	);
+	bKeyActive = true;
+	pKeyMesh = CMeshBuilder::GenerateQuad(glm::vec4(1, 1, 1, 1), 1, 1);
+	iKeyTexture = CImageLoader::GetInstance()->LoadTextureGetID("Image/key.tga", true);
+	if (iKeyTexture == 0)
+	{
+		cout << "Unable to load Image/key.tga" << endl;
+		return false;
+	}
 
 	// Create and initialise the CPlayer2D
 	pPlayer2D = CPlayer2D::GetInstance();
@@ -204,7 +236,6 @@ bool CScene2D::Init(void)
 		cout << "Failed to load CPlayer2D" << endl;
 		return false;
 	}
-	vec2GipsyPosition = glm::vec2(135.0f, 170.5f);
 
 	// Store the keyboard controller singleton instance here
 	pKeyboardController = CKeyboardController::GetInstance();
@@ -310,10 +341,7 @@ bool CScene2D::Init(void)
 	if (pGipsyMesh == NULL)
 		return false;
 
-	iGipsyTexture = CImageLoader::GetInstance()->LoadTextureGetID(
-		"Image/Gipsy/gipsy_npc.png",
-		true
-	);
+	iGipsyTexture = CImageLoader::GetInstance()->LoadTextureGetID("Image/Gipsy/gipsy_npc.png", true);
 	if (iGipsyTexture == 0)
 	{
 		cout << "Unable to load Image/Gipsy/gipsy_npc.png" << endl;
@@ -323,24 +351,15 @@ bool CScene2D::Init(void)
 	for (int i = 0; i < 4; i++)
 	{
 		std::string frameIndex = std::to_string(i);
-		iGipsyIdleTextures[i] = CImageLoader::GetInstance()->LoadTextureGetID(
-			("Image/Gipsy/gipsy_idle_" + frameIndex + ".png").c_str(),
-			true
-		);
-		iGipsyNearTextures[i] = CImageLoader::GetInstance()->LoadTextureGetID(
-			("Image/Gipsy/gipsy_near_" + frameIndex + ".png").c_str(),
-			true
-		);
-		iGipsyShopTextures[i] = CImageLoader::GetInstance()->LoadTextureGetID(
-			("Image/Gipsy/gipsy_shop_" + frameIndex + ".png").c_str(),
-			true
-		);
-		iGipsyChestOpenTextures[i] = CImageLoader::GetInstance()->LoadTextureGetID(
-			("Image/Gipsy/gipsy_chestopen_" + frameIndex + ".png").c_str(),
-			true
-		);
+		iGipsyIdleTextures[i] = CImageLoader::GetInstance()->LoadTextureGetID(("Image/Gipsy/gipsy_idle_" + frameIndex + ".png").c_str(), true);
+		iGipsyNearTextures[i] = CImageLoader::GetInstance()->LoadTextureGetID(("Image/Gipsy/gipsy_near_" + frameIndex + ".png").c_str(), true);
+		iGipsyShopTextures[i] = CImageLoader::GetInstance()->LoadTextureGetID(("Image/Gipsy/gipsy_shop_" + frameIndex + ".png").c_str(), true);
+		iGipsyChestOpenTextures[i] = CImageLoader::GetInstance()->LoadTextureGetID(("Image/Gipsy/gipsy_chestopen_" + frameIndex + ".png").c_str(), true);
 	}
 
+	vec2GipsyPosition = glm::vec2(135.0f, 170.5f);
+	bShowShop = false;
+	eGipsyState = GipsyFSMState::IDLE;
 	// Generate the VAO
 	glGenVertexArrays(1, &VAO);
 	glBindVertexArray(VAO);
@@ -358,26 +377,6 @@ bool CScene2D::Init(void)
 		pItem = pInventoryManager->Add("WoodenSword", NULL, 1, 0);
 	pItem->vec2Size = glm::vec2(32, 32);
 
-	pItem = pInventoryManager->GetItem("Stone");
-	if (pItem == NULL)
-		pItem = pInventoryManager->Add("Stone", "Image/tile.png", 99, 0);
-	pItem->vec2Size = glm::vec2(32, 32);
-
-	pItem = pInventoryManager->GetItem("Gold");
-	if (pItem == NULL)
-		pItem = pInventoryManager->Add("Gold", "Image/yellow.tga", 99, 0);
-	pItem->vec2Size = glm::vec2(32, 32);
-
-	pItem = pInventoryManager->GetItem("StoneSword");
-	if (pItem == NULL)
-		pItem = pInventoryManager->Add("StoneSword", NULL, 1, 0);
-	pItem->vec2Size = glm::vec2(32, 32);
-
-	pItem = pInventoryManager->GetItem("GoldSword");
-	if (pItem == NULL)
-		pItem = pInventoryManager->Add("GoldSword", NULL, 1, 0);
-	pItem->vec2Size = glm::vec2(32, 32);
-
 	pItem = pInventoryManager->GetItem("Bow");
 	if (pItem == NULL)
 		pItem = pInventoryManager->Add("Bow", NULL, 1, 1);
@@ -386,190 +385,12 @@ bool CScene2D::Init(void)
 	return true;
 }
 
-void CScene2D::UpdateGipsyNPC(const double dElapsedTime)
-{
-	fGipsyBobTimer += (float)dElapsedTime;
-
-	float distanceToPlayer = glm::distance(
-		pPlayer2D->vec2Position,
-		vec2GipsyPosition
-	);
-
-	if (distanceToPlayer <= fGipsyInteractRange)
-	{
-		if (pKeyboardController->IsKeyPressed(GLFW_KEY_B))
-			bShowShop = !bShowShop;
-
-		eGipsyState = bShowShop ? GipsyFSMState::SHOP_OPEN : GipsyFSMState::PLAYER_NEAR;
-	}
-	else
-	{
-		bShowShop = false;
-		eGipsyState = GipsyFSMState::IDLE;
-	}
-
-	if (fGipsyChestOpenTimer > 0.0f)
-	{
-		fGipsyChestOpenTimer -= (float)dElapsedTime;
-		eGipsyState = GipsyFSMState::CHEST_OPEN;
-	}
-
-	float frameTime = 0.22f;
-	if (eGipsyState == GipsyFSMState::PLAYER_NEAR)
-		frameTime = 0.16f;
-	else if (eGipsyState == GipsyFSMState::SHOP_OPEN)
-		frameTime = 0.12f;
-	else if (eGipsyState == GipsyFSMState::CHEST_OPEN)
-		frameTime = 0.10f;
-
-	fGipsyFrameTimer += (float)dElapsedTime;
-	if (fGipsyFrameTimer >= frameTime)
-	{
-		fGipsyFrameTimer = 0.0f;
-		iGipsyFrame = (iGipsyFrame + 1) % 4;
-	}
-
-}
-
-void CScene2D::RenderGipsyNPC(void)
-{
-	if (pGipsyMesh == NULL || iGipsyTexture == 0)
-		return;
-
-	unsigned int currentTexture = iGipsyTexture;
-	int frame = iGipsyFrame % 4;
-	if (eGipsyState == GipsyFSMState::CHEST_OPEN && iGipsyChestOpenTextures[frame] != 0)
-		currentTexture = iGipsyChestOpenTextures[frame];
-	else if (eGipsyState == GipsyFSMState::SHOP_OPEN && iGipsyShopTextures[frame] != 0)
-		currentTexture = iGipsyShopTextures[frame];
-	else if (eGipsyState == GipsyFSMState::PLAYER_NEAR && iGipsyNearTextures[frame] != 0)
-		currentTexture = iGipsyNearTextures[frame];
-	else if (iGipsyIdleTextures[frame] != 0)
-		currentTexture = iGipsyIdleTextures[frame];
-
-	float bobOffset = 0.0f;
-	float scaleY = 82.0f;
-
-	if (eGipsyState == GipsyFSMState::PLAYER_NEAR)
-	{
-		bobOffset = sinf(fGipsyBobTimer * 5.0f) * 3.0f;
-		scaleY = 88.0f;
-	}
-	else if (eGipsyState == GipsyFSMState::SHOP_OPEN || eGipsyState == GipsyFSMState::CHEST_OPEN)
-	{
-		bobOffset = sinf(fGipsyBobTimer * 7.0f) * 2.0f;
-		scaleY = 92.0f;
-	}
-
-	model = glm::mat4(1.0f);
-	model = glm::translate(
-		model,
-		glm::vec3(vec2GipsyPosition.x, vec2GipsyPosition.y + bobOffset, 0.0f)
-	);
-	model = glm::scale(model, glm::vec3(58.0f, scaleY, 1.0f));
-
-	SetMesh(pGipsyMesh);
-	SetTextureID(currentTexture);
-	SetModel(model);
-
-	CEntity2D::PreRender();
-	CEntity2D::Render();
-	CEntity2D::PostRender();
-}
-
-float CScene2D::GetEquippedSwordDamage(void) const
-{
-	switch (iEquippedSwordTier)
-	{
-	case 3:
-		return 55.0f;
-	case 2:
-		return 35.0f;
-	case 1:
-		return 20.0f;
-	default:
-		return bSwordEquipped ? 20.0f : 0.0f;
-	}
-}
-
-void CScene2D::ResetEquippedWeapon(void)
-{
-	bSwordEquipped = false;
-	iEquippedSwordTier = 0;
-}
-
-void CScene2D::RenderShopScreen(void)
-{
-	CInventoryManager* pInventoryManager = CInventoryManager::GetInstance();
-	CInventoryItem* pStone = pInventoryManager->GetItem("Stone");
-	CInventoryItem* pGold = pInventoryManager->GetItem("Gold");
-	CInventoryItem* pTree = pInventoryManager->GetItem("Tree");
-
-	ImGui::SetNextWindowSize(ImVec2(360.0f, 260.0f), ImGuiCond_FirstUseEver);
-	ImGui::Begin("Shop");
-	ImGui::Text("Shop");
-	ImGui::Separator();
-	ImGui::Text("Trade trees for crafting materials");
-	ImGui::Text("Trees: %d", pTree ? pTree->GetCount() : 0);
-	ImGui::Spacing();
-
-	auto DrawShopItem = [this](const char* name, CInventoryItem* item, CInventoryItem* currency, int price)
-	{
-		if (item == NULL || currency == NULL)
-			return;
-
-		ImGui::BeginGroup();
-		if (item->GetTextureID() != 0)
-		{
-			ImGui::Image(
-				(void*)(intptr_t)item->GetTextureID(),
-				ImVec2(48.0f, 48.0f),
-				ImVec2(0, 1),
-				ImVec2(1, 0)
-			);
-		}
-		else
-		{
-			ImGui::Button(name, ImVec2(48.0f, 48.0f));
-		}
-		ImGui::SameLine();
-		ImGui::BeginGroup();
-		ImGui::Text("%s x%d", name, item->GetCount());
-		ImGui::Text("Cost: %d Trees", price);
-		bool canBuy = currency->GetCount() >= price && item->GetCount() < item->GetMaxCount();
-		if (ImGui::Button(("Buy " + std::string(name)).c_str()) && canBuy)
-		{
-			currency->Remove(price);
-			item->Add(1);
-			fGipsyChestOpenTimer = 0.75f;
-			fGipsyFrameTimer = 0.0f;
-			iGipsyFrame = 0;
-		}
-		if (!canBuy)
-			ImGui::Text("Need more Trees");
-		ImGui::EndGroup();
-		ImGui::EndGroup();
-	};
-
-	DrawShopItem("Stone", pStone, pTree, 1);
-	ImGui::Spacing();
-	DrawShopItem("Gold", pGold, pTree, 2);
-
-	ImGui::Spacing();
-	ImGui::Text("Press B to close");
-	ImGui::End();
-}
-
 void CScene2D::RenderCraftingScreen(void)
 {
 	CInventoryManager* pInventoryManager = CInventoryManager::GetInstance();
 	CInventoryItem* pTree = pInventoryManager->GetItem("Tree");
 	CInventoryItem* pStick = pInventoryManager->GetItem("Stick");
 	CInventoryItem* pSword = pInventoryManager->GetItem("WoodenSword");
-	CInventoryItem* pStone = pInventoryManager->GetItem("Stone");
-	CInventoryItem* pGold = pInventoryManager->GetItem("Gold");
-	CInventoryItem* pStoneSword = pInventoryManager->GetItem("StoneSword");
-	CInventoryItem* pGoldSword = pInventoryManager->GetItem("GoldSword");
 	CInventoryItem* pBow = pInventoryManager->GetItem("Bow");
 
 	int* craftSlots[9] =
@@ -622,10 +443,6 @@ void CScene2D::RenderCraftingScreen(void)
 	DrawInventorySlot("Tree", pTree, 1, 0);
 	ImGui::SameLine();
 	DrawInventorySlot("Stick", pStick, 2, iStickTexture);
-	ImGui::SameLine();
-	DrawInventorySlot("Stone", pStone, 3, 0);
-	ImGui::SameLine();
-	DrawInventorySlot("Gold", pGold, 4, 0);
 
 	ImGui::Spacing();
 	ImGui::Text("Crafting Grid");
@@ -652,16 +469,6 @@ void CScene2D::RenderCraftingScreen(void)
 			textureID = iStickTexture;
 			label = "Stick";
 		}
-		else if (*craftSlots[i] == 3)
-		{
-			textureID = pStone ? pStone->GetTextureID() : 0;
-			label = "Stone";
-		}
-		else if (*craftSlots[i] == 4)
-		{
-			textureID = pGold ? pGold->GetTextureID() : 0;
-			label = "Gold";
-		}
 
 		ImGui::Button("##CraftSlot", ImVec2(64.0f, 64.0f));
 
@@ -683,7 +490,7 @@ void CScene2D::RenderCraftingScreen(void)
 			if (const ImGuiPayload* payload = ImGui::AcceptDragDropPayload("CRAFT_ITEM"))
 			{
 				int droppedItem = *(const int*)payload->Data;
-				if (droppedItem >= 1 && droppedItem <= 4)
+				if (droppedItem == 1 || droppedItem == 2)
 					*craftSlots[i] = droppedItem;
 			}
 			ImGui::EndDragDropTarget();
@@ -701,18 +508,12 @@ void CScene2D::RenderCraftingScreen(void)
 
 	int treeSlots = 0;
 	int stickSlots = 0;
-	int stoneSlots = 0;
-	int goldSlots = 0;
 	for (int i = 0; i < 9; i++)
 	{
 		if (*craftSlots[i] == 1)
 			treeSlots++;
 		else if (*craftSlots[i] == 2)
 			stickSlots++;
-		else if (*craftSlots[i] == 3)
-			stoneSlots++;
-		else if (*craftSlots[i] == 4)
-			goldSlots++;
 	}
 
 	bool canCraftStick =
@@ -724,68 +525,12 @@ void CScene2D::RenderCraftingScreen(void)
 	bool canCraftSword =
 		treeSlots == 2 &&
 		stickSlots == 1 &&
-		stoneSlots == 0 &&
-		goldSlots == 0 &&
 		pTree && pTree->GetCount() >= 2 &&
 		pStick && pStick->GetCount() >= 1 &&
 		pSword && pSword->GetCount() < pSword->GetMaxCount();
 
-	bool canCraftStoneSword =
-		stoneSlots == 2 &&
-		stickSlots == 1 &&
-		treeSlots == 0 &&
-		goldSlots == 0 &&
-		pStone && pStone->GetCount() >= 2 &&
-		pStick && pStick->GetCount() >= 1 &&
-		pStoneSword && pStoneSword->GetCount() < pStoneSword->GetMaxCount();
-
-	bool canCraftGoldSword =
-		goldSlots == 2 &&
-		stickSlots == 1 &&
-		treeSlots == 0 &&
-		stoneSlots == 0 &&
-		pGold && pGold->GetCount() >= 2 &&
-		pStick && pStick->GetCount() >= 1 &&
-		pGoldSword && pGoldSword->GetCount() < pGoldSword->GetMaxCount();
-
 	ImGui::Spacing();
-	if (canCraftGoldSword)
-	{
-		ImGui::Image(
-			(void*)(intptr_t)iSwordTexture,
-			ImVec2(48.0f, 48.0f),
-			ImVec2(0, 1),
-			ImVec2(1, 0)
-		);
-		ImGui::SameLine();
-		if (ImGui::Button("Craft Gold Sword"))
-		{
-			pGold->Remove(2);
-			pStick->Remove(1);
-			pGoldSword->Add(1);
-			for (int i = 0; i < 9; i++)
-				iCraftSlots[i] = 0;
-		}
-	}
-	else if (canCraftStoneSword)
-	{
-		ImGui::Image(
-			(void*)(intptr_t)iSwordTexture,
-			ImVec2(48.0f, 48.0f),
-			ImVec2(0, 1),
-			ImVec2(1, 0)
-		);
-		ImGui::SameLine();
-		if (ImGui::Button("Craft Stone Sword"))
-		{
-			pStone->Remove(2);
-			pStick->Remove(1);
-			pStoneSword->Add(1);
-			for (int i = 0; i < 9; i++)
-				iCraftSlots[i] = 0;
-		}
-	}
-	else if (canCraftSword)
+	if (canCraftSword)
 	{
 		ImGui::Image(
 			(void*)(intptr_t)iSwordTexture,
@@ -825,8 +570,6 @@ void CScene2D::RenderCraftingScreen(void)
 		ImGui::Text("Recipes:");
 		ImGui::Text("2 Trees = 1 Stick");
 		ImGui::Text("1 Stick + 2 Trees = Wooden Sword");
-		ImGui::Text("1 Stick + 2 Stone = Stone Sword");
-		ImGui::Text("1 Stick + 2 Gold = Gold Sword");
 	}
 
 	ImGui::Spacing();
@@ -845,41 +588,6 @@ void CScene2D::RenderCraftingScreen(void)
 		if (ImGui::Button("Equip Sword"))
 		{
 			bSwordEquipped = true;
-			iEquippedSwordTier = 1;
-			iTextureID1 = iSwordAbilityTexture;
-		}
-	}
-
-	if (pStoneSword && pStoneSword->GetCount() > 0)
-	{
-		ImGui::Image(
-			(void*)(intptr_t)iSwordTexture,
-			ImVec2(48.0f, 48.0f),
-			ImVec2(0, 1),
-			ImVec2(1, 0)
-		);
-		ImGui::SameLine();
-		if (ImGui::Button("Equip Stone Sword"))
-		{
-			bSwordEquipped = true;
-			iEquippedSwordTier = 2;
-			iTextureID1 = iSwordAbilityTexture;
-		}
-	}
-
-	if (pGoldSword && pGoldSword->GetCount() > 0)
-	{
-		ImGui::Image(
-			(void*)(intptr_t)iSwordTexture,
-			ImVec2(48.0f, 48.0f),
-			ImVec2(0, 1),
-			ImVec2(1, 0)
-		);
-		ImGui::SameLine();
-		if (ImGui::Button("Equip Gold Sword"))
-		{
-			bSwordEquipped = true;
-			iEquippedSwordTier = 3;
 			iTextureID1 = iSwordAbilityTexture;
 		}
 	}
@@ -896,20 +604,14 @@ void CScene2D::RenderCraftingScreen(void)
 		if (ImGui::Button("Equip Bow"))
 		{
 			bSwordEquipped = false;
-			iEquippedSwordTier = 0;
 			iTextureID1 = iSkill1Texture;
 		}
 	}
 
-	const char* equippedName = "Bow";
-	if (iEquippedSwordTier == 1)
-		equippedName = "Wooden Sword";
-	else if (iEquippedSwordTier == 2)
-		equippedName = "Stone Sword";
-	else if (iEquippedSwordTier == 3)
-		equippedName = "Gold Sword";
-
-	ImGui::Text("Equipped: %s", equippedName);
+	ImGui::Text(
+		"Equipped: %s",
+		bSwordEquipped ? "Sword" : "Bow"
+	);
 	ImGui::Text("Press C to close");
 
 	ImGui::End();
@@ -920,6 +622,169 @@ void CScene2D::RenderCraftingScreen(void)
  @param dElapsedTime A const double variable containing the elapsed time since the last frame
  @return A bool variable to indicate this method successfully completed its tasks
  */
+
+void CScene2D::UpdateGipsyNPC(const double dElapsedTime)
+{
+	fGipsyBobTimer += (float)dElapsedTime;
+
+	float distanceToPlayer = glm::distance(pPlayer2D->vec2Position, vec2GipsyPosition);
+	if (distanceToPlayer <= fGipsyInteractRange)
+	{
+		if (pKeyboardController->IsKeyPressed(GLFW_KEY_B))
+			bShowShop = !bShowShop;
+
+		eGipsyState = bShowShop ? GipsyFSMState::SHOP_OPEN : GipsyFSMState::PLAYER_NEAR;
+	}
+	else
+	{
+		bShowShop = false;
+		eGipsyState = GipsyFSMState::IDLE;
+	}
+
+	if (fGipsyChestOpenTimer > 0.0f)
+	{
+		fGipsyChestOpenTimer -= (float)dElapsedTime;
+		eGipsyState = GipsyFSMState::CHEST_OPEN;
+	}
+
+	float frameTime = 0.22f;
+	if (eGipsyState == GipsyFSMState::PLAYER_NEAR)
+		frameTime = 0.16f;
+	else if (eGipsyState == GipsyFSMState::SHOP_OPEN)
+		frameTime = 0.12f;
+	else if (eGipsyState == GipsyFSMState::CHEST_OPEN)
+		frameTime = 0.10f;
+
+	fGipsyFrameTimer += (float)dElapsedTime;
+	if (fGipsyFrameTimer >= frameTime)
+	{
+		fGipsyFrameTimer = 0.0f;
+		iGipsyFrame = (iGipsyFrame + 1) % 4;
+	}
+}
+
+void CScene2D::RenderGipsyNPC(void)
+{
+	if (pGipsyMesh == NULL || iGipsyTexture == 0)
+		return;
+
+	unsigned int currentTexture = iGipsyTexture;
+	int frame = iGipsyFrame % 4;
+	if (eGipsyState == GipsyFSMState::CHEST_OPEN && iGipsyChestOpenTextures[frame] != 0)
+		currentTexture = iGipsyChestOpenTextures[frame];
+	else if (eGipsyState == GipsyFSMState::SHOP_OPEN && iGipsyShopTextures[frame] != 0)
+		currentTexture = iGipsyShopTextures[frame];
+	else if (eGipsyState == GipsyFSMState::PLAYER_NEAR && iGipsyNearTextures[frame] != 0)
+		currentTexture = iGipsyNearTextures[frame];
+	else if (iGipsyIdleTextures[frame] != 0)
+		currentTexture = iGipsyIdleTextures[frame];
+
+	float bobOffset = 0.0f;
+	float scaleY = 82.0f;
+	if (eGipsyState == GipsyFSMState::PLAYER_NEAR)
+	{
+		bobOffset = sinf(fGipsyBobTimer * 5.0f) * 3.0f;
+		scaleY = 88.0f;
+	}
+	else if (eGipsyState == GipsyFSMState::SHOP_OPEN || eGipsyState == GipsyFSMState::CHEST_OPEN)
+	{
+		bobOffset = sinf(fGipsyBobTimer * 7.0f) * 2.0f;
+		scaleY = 92.0f;
+	}
+
+	model = glm::mat4(1.0f);
+	model = glm::translate(model, glm::vec3(vec2GipsyPosition.x, vec2GipsyPosition.y + bobOffset, 0.0f));
+	model = glm::scale(model, glm::vec3(58.0f, scaleY, 1.0f));
+
+	SetMesh(pGipsyMesh);
+	SetTextureID(currentTexture);
+	SetModel(model);
+
+	CEntity2D::PreRender();
+	CEntity2D::Render();
+	CEntity2D::PostRender();
+
+	if (eGipsyState == GipsyFSMState::PLAYER_NEAR ||
+		eGipsyState == GipsyFSMState::SHOP_OPEN)
+	{
+		ImGuiWindowFlags promptFlags =
+			ImGuiWindowFlags_NoDecoration |
+			ImGuiWindowFlags_AlwaysAutoResize |
+			ImGuiWindowFlags_NoSavedSettings |
+			ImGuiWindowFlags_NoFocusOnAppearing |
+			ImGuiWindowFlags_NoNav;
+
+		ImGui::SetNextWindowBgAlpha(0.65f);
+		ImGui::SetNextWindowPos(ImVec2(vec2GipsyPosition.x - 48.0f, 600.0f - (vec2GipsyPosition.y + 120.0f)));
+		ImGui::Begin("GipsyBuyPrompt", NULL, promptFlags);
+		ImGui::TextColored(ImVec4(1.0f, 0.95f, 0.25f, 1.0f),
+			bShowShop ? "B - Close Shop" : "B - Buy");
+		ImGui::End();
+	}
+}
+void CScene2D::RenderShopScreen(void)
+{
+	CInventoryManager* pInventoryManager = CInventoryManager::GetInstance();
+	CInventoryItem* pTree = pInventoryManager->GetItem("Tree");
+	CInventoryItem* pGold = pInventoryManager->GetItem("Gold");
+	CInventoryItem* pBow = pInventoryManager->GetItem("Bow");
+	if (pBow == NULL)
+		pBow = pInventoryManager->Add("Bow", NULL, 1, 1);
+
+	ImGuiWindowFlags shopFlags =
+		ImGuiWindowFlags_NoResize |
+		ImGuiWindowFlags_NoCollapse |
+		ImGuiWindowFlags_AlwaysAutoResize;
+
+	ImGui::Begin("Gipsy Shop", NULL, shopFlags);
+	ImGui::SetWindowPos(ImVec2(510.0f, 130.0f));
+	ImGui::Text("Gipsy Shop");
+	ImGui::Separator();
+	ImGui::Text("Press B near Gipsy to close");
+	ImGui::Spacing();
+
+	int treeCount = pTree ? pTree->GetCount() : 0;
+	int goldCount = pGold ? pGold->GetCount() : 0;
+	ImGui::Text("Tree: %d", treeCount);
+	ImGui::Text("Gold: %d", goldCount);
+
+	if (ImGui::Button("Buy Bow - 2 Tree") && pTree && pTree->GetCount() >= 2)
+	{
+		pTree->Remove(2);
+		pBow->Add(1);
+		fGipsyChestOpenTimer = 0.8f;
+	}
+
+	if (ImGui::Button("Buy Gold - 3 Tree") && pTree && pTree->GetCount() >= 3)
+	{
+		pTree->Remove(3);
+		if (pGold == NULL)
+			pGold = pInventoryManager->Add("Gold", "Image/yellow.tga", 99, 0);
+		pGold->Add(1);
+		fGipsyChestOpenTimer = 0.8f;
+	}
+
+	ImGui::End();
+}
+float CScene2D::GetEquippedSwordDamage(void) const
+{
+	if (iEquippedSwordTier == 1)
+		return 15.0f;
+	else if (iEquippedSwordTier == 2)
+		return 25.0f;
+	else if (iEquippedSwordTier == 3)
+		return 40.0f;
+
+	return 10.0f;
+}
+
+void CScene2D::ResetEquippedWeapon(void)
+{
+	bSwordEquipped = false;
+	iEquippedSwordTier = 0;
+	if (iSkill1Texture != 0)
+		iTextureID1 = iSkill1Texture;
+}
 bool CScene2D::Update(const double dElapsedTime)
 {
 	if (pKeyboardController->IsKeyPressed(GLFW_KEY_C))
@@ -937,12 +802,11 @@ bool CScene2D::Update(const double dElapsedTime)
 		if (pHealth)
 			pHealth->iItemCount = pHealth->iItemMaxCount;
 		CInventoryItem* pTree = CInventoryManager::GetInstance()->GetItem("Tree");
-		if (pTree)
-			pTree->iItemCount = 0;
+		pTree->iItemCount = 0;
 		pPlayer2D->active = true;
 		pPlayer2D->Reset();
 		Init();
-		CScene2D::GetInstance()->ResetEquippedWeapon();
+		CScene2D::GetInstance()->bSwordEquipped = false;
 		Application::GetInstance()->start = true;
 		Application::GetInstance()->start2 = false;
 		restarted = true;
@@ -960,6 +824,12 @@ bool CScene2D::Update(const double dElapsedTime)
 			pPlayer2D->vec2Position,enemyList
 		);
 	}
+	for (int i = 0; i < beetleList.size(); i++)
+	{
+		if (!beetleList[i]->IsActive())
+			continue;
+		beetleList[i]->Update(dElapsedTime, pPlayer2D->vec2Position);
+	}
 	CInventoryItem* pHealth =
 		CInventoryManager::GetInstance()->GetItem("Health");
 
@@ -973,105 +843,70 @@ bool CScene2D::Update(const double dElapsedTime)
 	pPlayer2D->Update(dElapsedTime);
 	UpdateGipsyNPC(dElapsedTime);
 
-	pMap2D->Update(dElapsedTime);
-	
+	pMap2D->Update(dElapsedTime);	if (bKeyActive &&
+		glm::distance(pPlayer2D->vec2Position, vec2KeyPosition) < 25.0f)
+	{
+		bKeyActive = false;
+		for (int col = iBridgeStartCol; col <= iBridgeEndCol; ++col)
+			pMap2D->SetMapInfo(iBridgeRow, col, 0, true);
+		cout << "Scene2D key picked. Bridge deleted." << endl;
+	}
 	static double timer = 0.0;
 	static int spawned = 0;
 
 	timer += dElapsedTime;
 	timer *= 1.3;
 	CInventoryItem* pTree = CInventoryManager::GetInstance()->GetItem("Tree");
-	if (enemyDied == 5) {
-		if (timer >= 1.0 && spawned < 5)
-		{
-			pMap2D->SetMapInfo(
-				2 + spawned + 3, // row
-				25,          // column
-				101,
-				true
-			);
-
-
-			spawned++;
-			timer = 0.0f;
-			std::cout << "Spawned tile " << spawned << std::endl;
-		}
-
-		if (timer >= 3.0f && spawned < 8)
-		{
-			pMap2D->SetMapInfo(
-				5, // row
-				18 + spawned + 3,          // column
-				101,
-				true
-			);
-			pMap2D->SetMapInfo(
-				9, // row
-				18 + spawned + 3,          // column
-				101,
-				true
-			);
-			timer = 0.0f;
-			spawned++;
-
-			std::cout << "Spawned tile " << spawned << std::endl;
-		}
-
-		if (timer >= 5.0f && spawned < 13)
-		{
-
-			pMap2D->SetMapInfo(
-				2 + spawned + 3 - 8, // row
-				28,          // column
-				101,
-				true
-			);
-			timer = 0.0f;
-			spawned++;
-			std::cout << "Spawned tile " << spawned << std::endl;
-		}
-		glm::vec2 portalPos = glm::vec2(
-			30.0f * pMap2D->GetTileSize().x + pMap2D->GetTileHalfSize().x,
-			5.0f * pMap2D->GetTileSize().y + pMap2D->GetTileHalfSize().y
-		);
-
-		if (glm::distance(pPlayer2D->vec2Position, portalPos) < 30.0f)
-		{
-
-
-			pPlayer2D->active = true;
-
-			CScene2::GetInstance()->Init();   // reset Scene 2 state
-
-			Application::GetInstance()->start = false;
-			Application::GetInstance()->start2 = true;
-
-			cout << "Changing to Scene2" << endl;
-			return true;
-		}
-	}
-		glm::vec2 vec2ClimbSpeed = glm::vec2(0.0f, 100.0f);
-		if (pPlayer2D->vec2Position == glm::vec2(0.0f, 0.0f))
-		{
-			if (pKeyboardController->IsKeyDown(GLFW_KEY_W))
+		if (enemyDied==5&&pTree->GetCount() >=3) {
+			if (timer >= 1.0 && spawned < 5)
 			{
-				pPlayer2D->vec2MovementVelocity.y += vec2ClimbSpeed.y;
+				pMap2D->SetMapInfo(
+					2 + spawned + 3, // row
+					25,          // column
+					101,
+					true
+				);
 
-				if (cPhysics2D.GetVerticalStatus() == CPhysics2D::VERTICALSTATUS::IDLE)
-					cPhysics2D.SetVerticalStatus(CPhysics2D::VERTICALSTATUS::WALK);
-			}
-			else if (pKeyboardController->IsKeyDown(GLFW_KEY_S))
-			{
-				pPlayer2D->vec2MovementVelocity.y -= vec2ClimbSpeed.y;
 
-				if (cPhysics2D.GetVerticalStatus() == CPhysics2D::VERTICALSTATUS::IDLE)
-					cPhysics2D.SetVerticalStatus(CPhysics2D::VERTICALSTATUS::WALK);
+				spawned++;
+				timer = 0.0f;
+				std::cout << "Spawned tile " << spawned << std::endl;
 			}
-			else
+
+			if (timer >= 3.0f && spawned < 8)
 			{
-				if (cPhysics2D.GetVerticalStatus() == CPhysics2D::VERTICALSTATUS::WALK)
-					cPhysics2D.SetVerticalStatus(CPhysics2D::VERTICALSTATUS::IDLE);
+				pMap2D->SetMapInfo(
+					5, // row
+					18 + spawned + 3,          // column
+					101,
+					true
+				);
+				pMap2D->SetMapInfo(
+					9, // row
+					18 + spawned + 3,          // column
+					101,
+					true
+				);
+				timer = 0.0f;
+				spawned++;
+
+				std::cout << "Spawned tile " << spawned << std::endl;
 			}
+
+			if (timer >= 5.0f && spawned < 13)
+			{
+
+				pMap2D->SetMapInfo(
+					2 + spawned + 3 - 8, // row
+					28,          // column
+					101,
+					true
+				);
+				timer = 0.0f;
+				spawned++;
+				std::cout << "Spawned tile " << spawned << std::endl;
+			}
+
 		}
 	
 	// =====================================================
@@ -1193,7 +1028,24 @@ bool CScene2D::Update(const double dElapsedTime)
 						break;
 					}
 				}
+				for (auto& beetle : beetleList)
+				{
+					if (!beetle->IsActive())
+						continue;
+					glm::vec2 beetlePos = beetle->GetPosition();
+					glm::vec2 toBeetle = beetlePos - playerPos;
+					if (glm::length(toBeetle) < 65.0f &&
+						toBeetle.x * dir >= 0.0f &&
+						toBeetle.y > -45.0f &&
+						toBeetle.y < 45.0f)
+					{
+						beetle->SetActive(false);
+						enemyDied++;
+						break;
 					}
+				}
+
+			}
 			else if (fProjectileCooldown <= 0.0f)
 			{
 				Projectile p;
@@ -1300,58 +1152,59 @@ bool CScene2D::Update(const double dElapsedTime)
 	// =========================================
 	// HOLD Q
 	// =========================================
-	if (iCurrentSkill == 3) {
+	if (iCurrentSkill == 3)
+	{
 		if (pKeyboardController->IsKeyDown(GLFW_KEY_Q))
+	{
+		for (int y = tileY + 1;
+			y < tileY + 8;
+			y++)
 		{
-			for (int y = tileY + 1;
-				y < tileY + 8;
-				y++)
+			if (y < 0 || y >= maxRows)
+				continue;
+
+			if (tileX < 0 || tileX >= maxCols)
+				continue;
+
+			int mapY = maxRows - 1 - y;
+
+			if (mapY < 0 || mapY >= maxRows)
+				continue;
+
+			if (pMap2D->GetMapInfo(mapY, tileX) == 100)
 			{
-				if (y < 0 || y >= maxRows)
-					continue;
+				bPreparingGrapple = true;
 
-				if (tileX < 0 || tileX >= maxCols)
-					continue;
+				vec2PendingGrapple =
+					glm::vec2(
+						tileX * pMap2D->GetTileSize().x
+						+ pMap2D->GetTileHalfSize().x,
 
-				int mapY = maxRows - 1 - y;
+						y * pMap2D->GetTileSize().y
+						+ pMap2D->GetTileHalfSize().y
+					);
 
-				if (mapY < 0 || mapY >= maxRows)
-					continue;
-
-				if (pMap2D->GetMapInfo(mapY, tileX) == 100)
-				{
-					bPreparingGrapple = true;
-
-					vec2PendingGrapple =
-						glm::vec2(
-							tileX * pMap2D->GetTileSize().x
-							+ pMap2D->GetTileHalfSize().x,
-
-							y * pMap2D->GetTileSize().y
-							+ pMap2D->GetTileHalfSize().y
-						);
-
-					break;
-				}
+				break;
 			}
 		}
+	}
 
 		// =========================================
 		// RELEASE Q
 		// =========================================
 		if (pKeyboardController->IsKeyReleased(GLFW_KEY_Q))
+	{
+		if (bPreparingGrapple)
 		{
-			if (bPreparingGrapple)
-			{
-				bPreparingGrapple = false;
+			bPreparingGrapple = false;
 
-				CPlayer2D::GetInstance()->bGrappling =
-					true;
+			CPlayer2D::GetInstance()->bGrappling =
+				true;
 
-				CPlayer2D::GetInstance()->vec2GrappleTarget =
-					vec2PendingGrapple;
-			}
+			CPlayer2D::GetInstance()->vec2GrappleTarget =
+				vec2PendingGrapple;
 		}
+	}
 	}
 	// =====================================================
 	// UPDATE PROJECTILES
@@ -1388,7 +1241,20 @@ bool CScene2D::Update(const double dElapsedTime)
 				break;
 			}
 		}
-		
+		for (auto& beetle : beetleList)
+		{
+			if (!p.active || !beetle->IsActive())
+				continue;
+
+			if (glm::distance(p.pos, beetle->GetPosition()) < 30.0f)
+			{
+				p.active = false;
+				beetle->SetActive(false);
+				enemyDied++;
+				break;
+			}
+		}
+
 	}
 
 
@@ -1445,33 +1311,33 @@ bool CScene2D::Update(const double dElapsedTime)
 
 
 
-	pMouseController->PostUpdate();
-	
+	if (enemyDied >= 5)
+	{
+		glm::vec2 portalPos = glm::vec2(
+			30.0f * pMap2D->GetTileSize().x + pMap2D->GetTileHalfSize().x,
+			5.0f * pMap2D->GetTileSize().y + pMap2D->GetTileHalfSize().y
+		);
 
+		if (glm::distance(pPlayer2D->vec2Position, portalPos) < 35.0f)
+		{
+			pPlayer2D->active = true;
+			CScene2::GetInstance()->Init();
+			Application::GetInstance()->start = false;
+			Application::GetInstance()->start2 = true;
+			cout << "Changing to Scene2" << endl;
+			return true;
+		}
+	}
+	pMouseController->PostUpdate();
 
 	pGUI_Scene2D->Update(dElapsedTime);
-	if (bShowCrafting)
-	{
-		RenderCraftingScreen();
-	}
 	if (bShowShop)
 	{
 		RenderShopScreen();
 	}
-	else if (eGipsyState == GipsyFSMState::PLAYER_NEAR)
+	if (bShowCrafting)
 	{
-		ImGuiWindowFlags promptFlags =
-			ImGuiWindowFlags_NoTitleBar |
-			ImGuiWindowFlags_NoResize |
-			ImGuiWindowFlags_NoMove |
-			ImGuiWindowFlags_NoCollapse |
-			ImGuiWindowFlags_NoScrollbar |
-			ImGuiWindowFlags_AlwaysAutoResize;
-
-		ImGui::Begin("GipsyPrompt", NULL, promptFlags);
-		ImGui::SetWindowPos(ImVec2(285.0f, 150.0f));
-		ImGui::Text("Press B to shop");
-		ImGui::End();
+		RenderCraftingScreen();
 	}
 	if (bGameOver)
 	{
@@ -1495,7 +1361,30 @@ bool CScene2D::Update(const double dElapsedTime)
 		ImGui::End();
 		
 	}
-	
+
+	if (bYouWin)
+	{
+		ImGuiWindowFlags endFlags =
+			ImGuiWindowFlags_NoTitleBar |
+			ImGuiWindowFlags_NoResize |
+			ImGuiWindowFlags_NoMove |
+			ImGuiWindowFlags_NoCollapse |
+			ImGuiWindowFlags_NoScrollbar |
+			ImGuiWindowFlags_AlwaysAutoResize;
+
+		ImGui::Begin("WinMessage", NULL, endFlags);
+		ImGui::SetWindowPos(ImVec2(260.0f, 230.0f));
+		ImGui::SetWindowFontScale(3.0f);
+
+		CPlayer2D::GetInstance()->active = false;
+
+		ImGui::TextColored(
+			ImVec4(0.0f, 1.0f, 0.0f, 1.0f),
+			"YOU WIN!\n\n\nPress R to\nRestart"
+		);
+
+		ImGui::End();
+	}
 	return true;
 }
 
@@ -1529,6 +1418,16 @@ void CScene2D::Render(void)
 	pPlayer2D->PostRender();
 
 	RenderGipsyNPC();
+
+	for (int i = 0; i < beetleList.size(); i++)
+	{
+		if (!beetleList[i]->IsActive())
+			continue;
+
+		beetleList[i]->PreRender();
+		beetleList[i]->Render();
+		beetleList[i]->PostRender();
+	}
 
 	// Skill 1
 	model = glm::mat4(1.0f);
@@ -1749,7 +1648,20 @@ void CScene2D::Render(void)
 		enemyList[i]->Render();
 		enemyList[i]->PostRender();
 	}
-	
+	if (bKeyActive)
+	{
+		model = glm::mat4(1.0f);
+		model = glm::translate(model, glm::vec3(vec2KeyPosition, 0.0f));
+		model = glm::scale(model, glm::vec3(25.0f, 25.0f, 1.0f));
+
+		SetMesh(pKeyMesh);
+		SetTextureID(iKeyTexture);
+		SetModel(model);
+
+		CEntity2D::PreRender();
+		CEntity2D::Render();
+		CEntity2D::PostRender();
+	}
 	pGUI_Scene2D->Render();
 
 }

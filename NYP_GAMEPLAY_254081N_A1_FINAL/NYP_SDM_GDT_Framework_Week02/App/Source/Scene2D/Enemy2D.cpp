@@ -179,7 +179,7 @@ void CEnemy2D::UpdateFSM(glm::vec2 playerPos, const double dElapsedTime)
 
 	if (distance < 220.0f && std::abs(playerPos.y - vec2Position.y) < 90.0f)
 		eFSMState = FSMState::CHASE;
-	else if (eFSMState != FSMState::JUMP_OBSTACLE)
+	else
 		eFSMState = FSMState::PATROL;
 
 	fPathRefreshTimer -= (float)dElapsedTime;
@@ -225,20 +225,15 @@ void CEnemy2D::UpdateFSM(glm::vec2 playerPos, const double dElapsedTime)
 		bMoveRight = direction > 0.0f;
 		vec2MovementVelocity.x = direction * fSpeed * 1.15f;
 
-		if (HasWallAhead(direction) &&
-			fJumpCooldown <= 0.0f &&
-			cPhysics2D.GetVerticalStatus() == CPhysics2D::VERTICALSTATUS::IDLE)
+		if (HasWallAhead(direction) || !HasGroundAhead(direction))
 		{
-			eFSMState = FSMState::JUMP_OBSTACLE;
-			Jump();
+			bMoveRight = !bMoveRight;
+			direction = bMoveRight ? 1.0f : -1.0f;
+			eFSMState = FSMState::PATROL;
+			vec2MovementVelocity.x = direction * fSpeed * 0.55f;
 		}
 	}
 
-	if (eFSMState == FSMState::JUMP_OBSTACLE &&
-		cPhysics2D.GetVerticalStatus() == CPhysics2D::VERTICALSTATUS::IDLE)
-	{
-		eFSMState = (distance < 220.0f && std::abs(playerPos.y - vec2Position.y) < 90.0f) ? FSMState::CHASE : FSMState::PATROL;
-	}
 }
 
 void CEnemy2D::RefreshPath(glm::vec2 playerPos)
@@ -367,10 +362,8 @@ bool CEnemy2D::HasGroundAhead(float direction) const
 
 void CEnemy2D::Jump(void)
 {
-	cPhysics2D.SetVerticalStatus(CPhysics2D::VERTICALSTATUS::JUMP);
-	cPhysics2D.SetInitialVelocity(glm::vec2(0.0f, 360.0f));
-	cPhysics2D.SetNewJump(true);
-	fJumpCooldown = 0.7f;
+	// Goombas stay grounded in the platformer maze; beetles are the flying enemy.
+	fJumpCooldown = 0.0f;
 }
 
 void CEnemy2D::ApplyMapCollision(const double dElapsedTime)

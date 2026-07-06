@@ -1,16 +1,5 @@
-﻿  Application.cpp
-  Scene2.cpp
-C:\Users\fores\Downloads\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2.cpp(66,20): warning C4018: '<': signed/unsigned mismatch
-C:\Users\fores\Downloads\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2.cpp(306,20): warning C4018: '<': signed/unsigned mismatch
-C:\Users\fores\Downloads\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2.cpp(471,13): warning C4244: 'initializing': conversion from 'double' to 'int', possible loss of data
-C:\Users\fores\Downloads\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2.cpp(474,13): warning C4244: 'initializing': conversion from 'double' to 'int', possible loss of data
-C:\Users\fores\Downloads\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2.cpp(1165,20): warning C4018: '<': signed/unsigned mismatch
-  Scene2D.cpp
-C:\Users\fores\Downloads\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2D.cpp(65,20): warning C4018: '<': signed/unsigned mismatch
-C:\Users\fores\Downloads\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2D.cpp(954,20): warning C4018: '<': signed/unsigned mismatch
-C:\Users\fores\Downloads\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2D.cpp(1080,13): warning C4244: 'initializing': conversion from 'double' to 'int', possible loss of data
-C:\Users\fores\Downloads\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2D.cpp(1083,13): warning C4244: 'initializing': conversion from 'double' to 'int', possible loss of data
-C:\Users\fores\Downloads\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2D.cpp(1743,20): warning C4018: '<': signed/unsigned mismatch
-  SceneStart.cpp
-  Generating Code...
-  App.vcxproj -> C:\Users\fores\Downloads\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\Debug\App.exe
+﻿  Map2D.cpp
+C:\Users\OI HIROMI\Downloads\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Map2D.cpp(720,18): warning C4566: character represented by universal-character-name '\U0001F4A5' cannot be represented in the current code page (1252)
+  App.vcxproj -> C:\Users\OI HIROMI\Downloads\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\Debug\App.exe
+  'pwsh.exe' is not recognized as an internal or external command,
+  operable program or batch file.

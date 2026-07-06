@@ -1,4 +1,4 @@
-/**
+﻿/**
  Player2D
  @brief A class representing the player object
  By: Toh Da Jun
@@ -257,9 +257,20 @@ bool CPlayer2D::Update(const double dElapsedTime)
 	
 	}
 
-	cPhysics2D.SetHorizontalStatus(CPhysics2D::HORIZONTALSTATUS::IDLE);
+		cPhysics2D.SetHorizontalStatus(CPhysics2D::HORIZONTALSTATUS::IDLE);
 
-	if (cPhysics2D.GetVerticalStatus() == CPhysics2D::VERTICALSTATUS::WALK)
+	bool bOnLadder = false;
+	int ladderX = 0;
+	int ladderY = 0;
+	if (pMap2D->GetTileIndexAtPosition(vec2Position, ladderX, ladderY))
+	{
+		bOnLadder =
+			pMap2D->GetMapInfo(ladderY, ladderX, true) == 105 ||
+			pMap2D->GetMapInfo(ladderY + 1, ladderX, true) == 105 ||
+			pMap2D->GetMapInfo(ladderY - 1, ladderX, true) == 105;
+	}
+
+	if (!bOnLadder && cPhysics2D.GetVerticalStatus() == CPhysics2D::VERTICALSTATUS::WALK)
 		cPhysics2D.SetVerticalStatus(CPhysics2D::VERTICALSTATUS::IDLE);
 	if (fKnockbackTimer > 0.0f)
 	{
@@ -304,19 +315,42 @@ bool CPlayer2D::Update(const double dElapsedTime)
 		{
 			vec2MovementVelocity.y += vec2WalkSpeed.y;
 
-			if (cPhysics2D.GetVerticalStatus() == CPhysics2D::VERTICALSTATUS::IDLE)
+			if (!bOnLadder && cPhysics2D.GetVerticalStatus() == CPhysics2D::VERTICALSTATUS::IDLE)
 				cPhysics2D.SetVerticalStatus(CPhysics2D::VERTICALSTATUS::WALK);
 		}
 		else if (pKeyboardController->IsKeyDown(GLFW_KEY_S))
 		{
 			vec2MovementVelocity.y -= vec2WalkSpeed.y;
 
-			if (cPhysics2D.GetVerticalStatus() == CPhysics2D::VERTICALSTATUS::IDLE)
+			if (!bOnLadder && cPhysics2D.GetVerticalStatus() == CPhysics2D::VERTICALSTATUS::IDLE)
 				cPhysics2D.SetVerticalStatus(CPhysics2D::VERTICALSTATUS::WALK);
 		}
 	}*/
 
-	if (fKnockbackTimer <= 0.0f &&
+		if (fKnockbackTimer <= 0.0f && bOnLadder)
+	{
+		cPhysics2D.SetInitialVelocity(glm::vec2(0.0f));
+		cPhysics2D.SetFinalVelocity(glm::vec2(0.0f));
+
+		if (pKeyboardController->IsKeyDown(GLFW_KEY_W) &&
+			!pKeyboardController->IsKeyDown(GLFW_KEY_S))
+		{
+			vec2MovementVelocity.y = vec2WalkSpeed.y;
+			cPhysics2D.SetVerticalStatus(CPhysics2D::VERTICALSTATUS::WALK);
+		}
+		else if (pKeyboardController->IsKeyDown(GLFW_KEY_S) &&
+			!pKeyboardController->IsKeyDown(GLFW_KEY_W))
+		{
+			vec2MovementVelocity.y = -vec2WalkSpeed.y;
+			cPhysics2D.SetVerticalStatus(CPhysics2D::VERTICALSTATUS::WALK);
+		}
+		else if (cPhysics2D.GetVerticalStatus() == CPhysics2D::VERTICALSTATUS::WALK)
+		{
+			cPhysics2D.SetVerticalStatus(CPhysics2D::VERTICALSTATUS::IDLE);
+		}
+	}
+
+	if (fKnockbackTimer <= 0.0f && !bOnLadder &&
 		pKeyboardController->IsKeyPressed(GLFW_KEY_SPACE))
 	{
 		if (cPhysics2D.GetVerticalStatus() <= CPhysics2D::VERTICALSTATUS::IDLE)
@@ -383,7 +417,7 @@ bool CPlayer2D::Update(const double dElapsedTime)
 				cPhysics2D.SetHorizontalStatus(CPhysics2D::HORIZONTALSTATUS::IDLE);
 			}
 
-			if (cPhysics2D.GetVerticalStatus() == CPhysics2D::VERTICALSTATUS::IDLE)
+			if (!bOnLadder && cPhysics2D.GetVerticalStatus() == CPhysics2D::VERTICALSTATUS::IDLE)
 			{
 				// Check if he is walking on air; let him fall down
 				glm::vec2 vec2InAirPosition = vec2Position - glm::vec2(0.0f, vec2HalfSize.y);
