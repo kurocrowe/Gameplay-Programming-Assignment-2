@@ -224,7 +224,13 @@ bool CScene2::Init(void)
 			"Image/glide.tga",
 			true
 		);
-
+	pArrowMesh = CMeshBuilder::GenerateQuad(glm::vec4(1, 1, 1, 1), 1, 1);
+	iArrowTexture = CImageLoader::GetInstance()->LoadTextureGetID("Image/arrow.png", true);
+	if (iArrowTexture == 0)
+	{
+		cout << "Unable to load Image/arrow.png" << endl;
+		return false;
+	}
 	// ===============================
 	// LEVEL 2 BOSS FIGHT SETUP
 	// ===============================
@@ -298,6 +304,7 @@ bool CScene2::Update(const double dElapsedTime)
 		Application::GetInstance()->start = true;
 		Application::GetInstance()->start2 = false;
 		CScene2D::GetInstance()->restarted = true;
+		CScene2D::GetInstance()->enemyDied = 0;
 		cout << "Restarting game..." << endl;
 		return true;
 	}
@@ -552,8 +559,13 @@ bool CScene2::Update(const double dElapsedTime)
 // =========================================
 // PROJECTILE
 // =========================================
+	glm::vec2 mousePos = { pMouseController->GetMousePositionX(), 600.0f - pMouseController->GetMousePositionY() };
+	vec2ArrowPos = pPlayer2D->vec2Position;
+	glm::vec2 arrowdir = glm::normalize(mousePos - vec2ArrowPos);
+	arrowAngle = atan2(arrowdir.y, arrowdir.x);
 	if (iCurrentSkill == 0)
 	{
+		bShowArrow = !CScene2D::GetInstance()->bSwordEquipped;
 		if (pKeyboardController->IsKeyPressed(GLFW_KEY_E))
 		{
 			if (CScene2D::GetInstance()->bSwordEquipped)
@@ -603,7 +615,8 @@ bool CScene2::Update(const double dElapsedTime)
 					}
 				}
 			}
-			else if (fProjectileCooldown <= 0.0f)
+		}
+			if (!CScene2D::GetInstance()->bSwordEquipped && fProjectileCooldown <= 0.0f && pMouseController->IsButtonPressed(0))
 			{
 				Projectile p;
 
@@ -611,15 +624,7 @@ bool CScene2::Update(const double dElapsedTime)
 					CPlayer2D::GetInstance()
 					->vec2Position;
 
-				float dir =
-					(CPlayer2D::GetInstance()->iDirection == 0)
-					? 1.0f
-					: -1.0f;
-
-				p.vel = glm::vec2(
-					dir * 100.0f,
-					0.0f
-				);
+				p.vel = arrowdir * 100.0f;
 
 				p.active = true;
 				p.lifetime = 3.0f;
@@ -627,7 +632,7 @@ bool CScene2::Update(const double dElapsedTime)
 				projectileList.push_back(p);
 				fProjectileCooldown = 0.25f;
 			}
-		}
+		
 	}
 
 	// =========================================
@@ -635,6 +640,7 @@ bool CScene2::Update(const double dElapsedTime)
 	// =========================================
 	else if (iCurrentSkill == 1)
 	{
+		bShowArrow = false;
 		bGliding =
 			pKeyboardController
 			->IsKeyDown(GLFW_KEY_E);
@@ -655,6 +661,7 @@ bool CScene2::Update(const double dElapsedTime)
 	// =========================================
 	else if (iCurrentSkill == 2)
 	{
+		bShowArrow = false;
 		if (pKeyboardController->IsKeyPressed(GLFW_KEY_E))
 		{
 			bBlitz = true;
@@ -673,6 +680,7 @@ bool CScene2::Update(const double dElapsedTime)
 	// =========================================
 	else if (iCurrentSkill == 4)
 	{
+		bShowArrow = false;
 		if (pKeyboardController->IsKeyPressed(GLFW_KEY_E))
 		{
 			CPlayer2D::GetInstance()->bPhantom = true;
@@ -710,6 +718,7 @@ bool CScene2::Update(const double dElapsedTime)
 	// HOLD Q
 	// =========================================
 	if (iCurrentSkill == 3) {
+		bShowArrow = false;
 		if (pKeyboardController->IsKeyDown(GLFW_KEY_Q))
 		{
 			for (int y = tileY + 1;
@@ -1194,6 +1203,21 @@ void CScene2::Render(void)
 
 		SetMesh(pKeyMesh);
 		SetTextureID(iKeyTexture);
+		SetModel(model);
+
+		CEntity2D::PreRender();
+		CEntity2D::Render();
+		CEntity2D::PostRender();
+	}
+	if (bShowArrow)
+	{
+		model = glm::mat4(1.0f);
+		model = glm::translate(model, glm::vec3(vec2ArrowPos, 0.0f));
+		model = glm::rotate(model, arrowAngle, glm::vec3(0, 0, 1));
+		model = glm::scale(model, glm::vec3(25.0f, 25.0f, 1.0f));
+
+		SetMesh(pArrowMesh);
+		SetTextureID(iArrowTexture);
 		SetModel(model);
 
 		CEntity2D::PreRender();

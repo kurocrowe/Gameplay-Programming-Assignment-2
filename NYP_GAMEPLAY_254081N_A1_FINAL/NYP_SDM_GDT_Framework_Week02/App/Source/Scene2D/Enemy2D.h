@@ -106,8 +106,7 @@ protected:
 	enum class FSMState
 	{
 		PATROL,
-		CHASE,
-		JUMP_OBSTACLE
+		CHASE
 	};
 
 	FSMState eFSMState;

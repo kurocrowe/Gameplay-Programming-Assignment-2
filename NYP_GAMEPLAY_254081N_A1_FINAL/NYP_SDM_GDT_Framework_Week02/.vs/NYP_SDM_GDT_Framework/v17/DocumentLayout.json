@@ -3,40 +3,68 @@
   "WorkspaceRootPath": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Map2D.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|solutionrelative:App\\Source\\Scene2D\\Map2D.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Player2D.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|solutionrelative:App\\Source\\Scene2D\\Player2D.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Scene2D.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|solutionrelative:App\\Source\\Scene2D\\Scene2D.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Beetle2D.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|solutionrelative:App\\Source\\Scene2D\\Beetle2D.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Scene2D.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|solutionrelative:App\\Source\\Scene2D\\Scene2D.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Scene2.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|solutionrelative:App\\Source\\Scene2D\\Scene2.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Player2D.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|solutionrelative:App\\Source\\Scene2D\\Player2D.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Scene2D.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|solutionrelative:App\\Source\\Scene2D\\Scene2D.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\SceneStart.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|solutionrelative:App\\Source\\Scene2D\\SceneStart.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\SceneStart.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|solutionrelative:App\\Source\\Scene2D\\SceneStart.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Enemy2D.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|solutionrelative:App\\Source\\Scene2D\\Enemy2D.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Scene2.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|solutionrelative:App\\Source\\Scene2D\\Scene2.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Enemy2D.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|solutionrelative:App\\Source\\Scene2D\\Enemy2D.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Beetle2D.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|solutionrelative:App\\Source\\Scene2D\\Beetle2D.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Map2D.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|solutionrelative:App\\Source\\Scene2D\\Map2D.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B594FE34-E00B-4E94-AD04-D1FF100AA5DC}|Library\\Library.vcxproj|C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\Library\\Source\\Inputs\\MouseController.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{B594FE34-E00B-4E94-AD04-D1FF100AA5DC}|Library\\Library.vcxproj|solutionrelative:Library\\Source\\Inputs\\MouseController.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Player2D.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|solutionrelative:App\\Source\\Scene2D\\Player2D.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Player2D.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|solutionrelative:App\\Source\\Scene2D\\Player2D.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Application.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{9B172635-4E2B-46F1-A403-08F4194D00F5}|App\\App.vcxproj|solutionrelative:App\\Source\\Application.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\glm\\includes\\detail\\type_vec2.inl||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:glm\\includes\\detail\\type_vec2.inl||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\glm\\includes\\detail\\compute_common.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:glm\\includes\\detail\\compute_common.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -46,7 +74,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 9,
+          "SelectedChildIndex": 11,
           "Children": [
             {
               "$type": "Bookmark",
@@ -70,15 +98,155 @@
             },
             {
               "$type": "Bookmark",
-              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+              "Name": "ST:0:0:{1c64b9c2-e352-428e-a56d-0ace190b99a6}"
             },
             {
               "$type": "Bookmark",
-              "Name": "ST:0:0:{1c64b9c2-e352-428e-a56d-0ace190b99a6}"
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
+              "Title": "SceneStart.h",
+              "DocumentMoniker": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\SceneStart.h",
+              "RelativeDocumentMoniker": "App\\Source\\Scene2D\\SceneStart.h",
+              "ToolTip": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\SceneStart.h",
+              "RelativeToolTip": "App\\Source\\Scene2D\\SceneStart.h",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-07-08T03:29:50.523Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Enemy2D.cpp",
+              "DocumentMoniker": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Enemy2D.cpp",
+              "RelativeDocumentMoniker": "App\\Source\\Scene2D\\Enemy2D.cpp",
+              "ToolTip": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Enemy2D.cpp",
+              "RelativeToolTip": "App\\Source\\Scene2D\\Enemy2D.cpp",
+              "ViewState": "AgIAAIIAAAAAAAAAAAAUwI0AAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-07-08T02:38:25.118Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "SceneStart.cpp",
+              "DocumentMoniker": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\SceneStart.cpp",
+              "RelativeDocumentMoniker": "App\\Source\\Scene2D\\SceneStart.cpp",
+              "ToolTip": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\SceneStart.cpp",
+              "RelativeToolTip": "App\\Source\\Scene2D\\SceneStart.cpp",
+              "ViewState": "AgIAACsAAAAAAAAAAAAUwIkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-07-08T01:59:01.05Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "compute_common.hpp",
+              "DocumentMoniker": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\glm\\includes\\detail\\compute_common.hpp",
+              "RelativeDocumentMoniker": "glm\\includes\\detail\\compute_common.hpp",
+              "ToolTip": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\glm\\includes\\detail\\compute_common.hpp",
+              "RelativeToolTip": "glm\\includes\\detail\\compute_common.hpp",
+              "ViewState": "AgIAABcAAAAAAAAAAAAuwCoAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-07-06T13:57:30.789Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Scene2D.cpp",
+              "DocumentMoniker": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Scene2D.cpp",
+              "RelativeDocumentMoniker": "App\\Source\\Scene2D\\Scene2D.cpp",
+              "ToolTip": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Scene2D.cpp",
+              "RelativeToolTip": "App\\Source\\Scene2D\\Scene2D.cpp",
+              "ViewState": "AgIAAE8DAAAAAAAAAAAUwFUDAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-07-01T13:53:28.294Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Scene2.cpp",
+              "DocumentMoniker": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Scene2.cpp",
+              "RelativeDocumentMoniker": "App\\Source\\Scene2D\\Scene2.cpp",
+              "ToolTip": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Scene2.cpp",
+              "RelativeToolTip": "App\\Source\\Scene2D\\Scene2.cpp",
+              "ViewState": "AgIAABcBAAAAAAAAAAAAAC4BAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-07-01T13:58:04.874Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Scene2D.h",
+              "DocumentMoniker": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Scene2D.h",
+              "RelativeDocumentMoniker": "App\\Source\\Scene2D\\Scene2D.h",
+              "ToolTip": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Scene2D.h",
+              "RelativeToolTip": "App\\Source\\Scene2D\\Scene2D.h",
+              "ViewState": "AgIAABwAAAAAAAAAAAArwCkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-07-01T13:59:12.542Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "type_vec2.inl",
+              "DocumentMoniker": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\glm\\includes\\detail\\type_vec2.inl",
+              "RelativeDocumentMoniker": "glm\\includes\\detail\\type_vec2.inl",
+              "ToolTip": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\glm\\includes\\detail\\type_vec2.inl",
+              "RelativeToolTip": "glm\\includes\\detail\\type_vec2.inl",
+              "ViewState": "AgIAACEAAAAAAAAAAAAuwDQAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2026-07-06T14:08:13.984Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Scene2.h",
+              "DocumentMoniker": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Scene2.h",
+              "RelativeDocumentMoniker": "App\\Source\\Scene2D\\Scene2.h",
+              "ToolTip": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Scene2.h",
+              "RelativeToolTip": "App\\Source\\Scene2D\\Scene2.h",
+              "ViewState": "AgIAAHYAAAAAAAAAAAAkwIUAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-07-03T15:57:57.055Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Enemy2D.h",
+              "DocumentMoniker": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Enemy2D.h",
+              "RelativeDocumentMoniker": "App\\Source\\Scene2D\\Enemy2D.h",
+              "ToolTip": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Enemy2D.h",
+              "RelativeToolTip": "App\\Source\\Scene2D\\Enemy2D.h",
+              "ViewState": "AgIAAFQAAAAAAAAAAAAAAGwAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-07-08T02:39:07.167Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "MouseController.cpp",
+              "DocumentMoniker": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\Library\\Source\\Inputs\\MouseController.cpp",
+              "RelativeDocumentMoniker": "Library\\Source\\Inputs\\MouseController.cpp",
+              "ToolTip": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\Library\\Source\\Inputs\\MouseController.cpp",
+              "RelativeToolTip": "Library\\Source\\Inputs\\MouseController.cpp",
+              "ViewState": "AgIAAJkAAAAAAAAAAAAAAK0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-07-06T13:40:47.908Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
               "Title": "Beetle2D.cpp",
               "DocumentMoniker": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Beetle2D.cpp",
               "RelativeDocumentMoniker": "App\\Source\\Scene2D\\Beetle2D.cpp",
@@ -86,50 +254,23 @@
               "RelativeToolTip": "App\\Source\\Scene2D\\Beetle2D.cpp",
               "ViewState": "AgIAAAQBAAAAAAAAAAAhwBoBAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-07-06T07:22:22.787Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-06T07:22:22.787Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Scene2D.cpp",
-              "DocumentMoniker": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Scene2D.cpp",
-              "RelativeDocumentMoniker": "App\\Source\\Scene2D\\Scene2D.cpp",
-              "ToolTip": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Scene2D.cpp",
-              "RelativeToolTip": "App\\Source\\Scene2D\\Scene2D.cpp",
-              "ViewState": "AgIAAIcAAAAAAAAAAAAMwI8AAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-07-01T13:53:28.294Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 9,
               "Title": "Map2D.cpp",
               "DocumentMoniker": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Map2D.cpp",
               "RelativeDocumentMoniker": "App\\Source\\Scene2D\\Map2D.cpp",
-              "ToolTip": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Map2D.cpp*",
-              "RelativeToolTip": "App\\Source\\Scene2D\\Map2D.cpp*",
-              "ViewState": "AgIAALcAAAAAAAAAAAAWwMMAAAAqAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Map2D.cpp",
+              "RelativeToolTip": "App\\Source\\Scene2D\\Map2D.cpp",
+              "ViewState": "AgIAAAsBAAAAAAAAAAAmwMAAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-07-03T15:59:14.764Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-03T15:59:14.764Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "Scene2.h",
-              "DocumentMoniker": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Scene2.h",
-              "RelativeDocumentMoniker": "App\\Source\\Scene2D\\Scene2.h",
-              "ToolTip": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Scene2.h",
-              "RelativeToolTip": "App\\Source\\Scene2D\\Scene2.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAkAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-07-03T15:57:57.055Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 12,
               "Title": "Player2D.h",
               "DocumentMoniker": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Player2D.h",
               "RelativeDocumentMoniker": "App\\Source\\Scene2D\\Player2D.h",
@@ -141,7 +282,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 11,
               "Title": "Player2D.cpp",
               "DocumentMoniker": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Player2D.cpp",
               "RelativeDocumentMoniker": "App\\Source\\Scene2D\\Player2D.cpp",
@@ -149,37 +290,11 @@
               "RelativeToolTip": "App\\Source\\Scene2D\\Player2D.cpp",
               "ViewState": "AgIAAGYCAAAAAAAAAAAMwG8CAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-07-02T12:48:35.67Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-02T12:48:35.67Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Scene2D.h",
-              "DocumentMoniker": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Scene2D.h",
-              "RelativeDocumentMoniker": "App\\Source\\Scene2D\\Scene2D.h",
-              "ToolTip": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Scene2D.h",
-              "RelativeToolTip": "App\\Source\\Scene2D\\Scene2D.h",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAAMAAAAAUAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-07-01T13:59:12.542Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Scene2.cpp",
-              "DocumentMoniker": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Scene2.cpp",
-              "RelativeDocumentMoniker": "App\\Source\\Scene2D\\Scene2.cpp",
-              "ToolTip": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Scene2D\\Scene2.cpp",
-              "RelativeToolTip": "App\\Source\\Scene2D\\Scene2.cpp",
-              "ViewState": "AgIAAJgBAAAAAAAAAAAhwKMBAAATAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-07-01T13:58:04.874Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 13,
               "Title": "Application.cpp",
               "DocumentMoniker": "C:\\Users\\OI HIROMI\\Downloads\\Gameplay-Programming-Assignment-2\\NYP_GAMEPLAY_254081N_A1_FINAL\\NYP_SDM_GDT_Framework_Week02\\App\\Source\\Application.cpp",
               "RelativeDocumentMoniker": "App\\Source\\Application.cpp",

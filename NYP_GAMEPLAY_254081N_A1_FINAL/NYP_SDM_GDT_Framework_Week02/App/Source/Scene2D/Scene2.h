@@ -127,4 +127,9 @@ protected:
 	bool bKeyActive = true;
 	CMesh* pKeyMesh;
 	unsigned int iKeyTexture;
+	glm::vec2 vec2ArrowPos;
+	float arrowAngle;
+	CMesh* pArrowMesh;
+	unsigned int iArrowTexture;
+	bool bShowArrow = false;
 };

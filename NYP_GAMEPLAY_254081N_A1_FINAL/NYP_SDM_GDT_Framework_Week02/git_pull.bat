@@ -3,8 +3,7 @@ setlocal
 
 cd /d "%~dp0"
 
-git config --global --add safe.directory C:/Users/fores/Downloads/Gameplay-Programming-Assignment-2
-if errorlevel 1 goto fail
+
 
 echo Pulling latest changes for current branch...
 git pull

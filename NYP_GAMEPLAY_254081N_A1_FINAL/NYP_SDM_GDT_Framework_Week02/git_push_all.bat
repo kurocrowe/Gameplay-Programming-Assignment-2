@@ -3,8 +3,6 @@ setlocal
 
 cd /d "%~dp0"
 
-git config --global --add safe.directory C:/Users/fores/Downloads/Gameplay-Programming-Assignment-2
-if errorlevel 1 goto fail
 echo Adding all changed files...
 git add .
 if errorlevel 1 goto fail

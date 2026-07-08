@@ -29,8 +29,9 @@ CScene2D::CScene2D(void)
 	, pKeyboardController(NULL)
 	, pMouseController(NULL)
 
-	, pKeyMesh(NULL)
-	, iKeyTexture(0)
+	
+	, pArrowMesh(NULL)
+	, iArrowTexture(0)
 {
 }
 
@@ -217,15 +218,14 @@ bool CScene2D::Init(void)
 		30.0f * pMap2D->GetTileSize().x + pMap2D->GetTileHalfSize().x,
 		5.0f * pMap2D->GetTileSize().y + pMap2D->GetTileHalfSize().y
 	);
-	bKeyActive = true;
-	pKeyMesh = CMeshBuilder::GenerateQuad(glm::vec4(1, 1, 1, 1), 1, 1);
-	iKeyTexture = CImageLoader::GetInstance()->LoadTextureGetID("Image/key.tga", true);
-	if (iKeyTexture == 0)
+
+	pArrowMesh = CMeshBuilder::GenerateQuad(glm::vec4(1, 1, 1, 1), 1, 1);
+	iArrowTexture = CImageLoader::GetInstance()->LoadTextureGetID("Image/arrow.png", true);
+	if (iArrowTexture == 0)
 	{
-		cout << "Unable to load Image/key.tga" << endl;
+		cout << "Unable to load Image/arrow.png" << endl;
 		return false;
 	}
-
 	// Create and initialise the CPlayer2D
 	pPlayer2D = CPlayer2D::GetInstance();
 	// Pass shader to pPlayer2D
@@ -810,6 +810,7 @@ bool CScene2D::Update(const double dElapsedTime)
 		Application::GetInstance()->start = true;
 		Application::GetInstance()->start2 = false;
 		restarted = true;
+		enemyDied = 0;
 		cout << "Restarting game..." << endl;
 		return true;
 	}
@@ -857,7 +858,7 @@ bool CScene2D::Update(const double dElapsedTime)
 	timer += dElapsedTime;
 	timer *= 1.3;
 	CInventoryItem* pTree = CInventoryManager::GetInstance()->GetItem("Tree");
-		if (enemyDied==5&&pTree->GetCount() >=3) {
+		if (enemyDied>=5) {
 			if (timer >= 1.0 && spawned < 5)
 			{
 				pMap2D->SetMapInfo(
@@ -995,9 +996,18 @@ bool CScene2D::Update(const double dElapsedTime)
 
 // =========================================
 // PROJECTILE
+
 // =========================================
+	glm::vec2 mousePos = { pMouseController->GetMousePositionX(), 600.0f-pMouseController->GetMousePositionY() };
+	vec2ArrowPos = pPlayer2D->vec2Position;
+	glm::vec2 arrowdir = glm::normalize(mousePos - vec2ArrowPos);
+	arrowAngle = atan2(arrowdir.y, arrowdir.x);
 	if (iCurrentSkill == 0)
 	{
+		// 1. Arrow visibility logic: Only show if using projectiles (sword NOT equipped)
+		bShowArrow = !bSwordEquipped;
+
+		// 2. Handle Sword Attack (Melee)
 		if (pKeyboardController->IsKeyPressed(GLFW_KEY_E))
 		{
 			if (bSwordEquipped)
@@ -1005,15 +1015,11 @@ bool CScene2D::Update(const double dElapsedTime)
 				CPlayer2D::GetInstance()->PlayPunch();
 
 				glm::vec2 playerPos = CPlayer2D::GetInstance()->vec2Position;
-				float dir =
-					(CPlayer2D::GetInstance()->iDirection == 0)
-					? 1.0f
-					: -1.0f;
+				float dir = (CPlayer2D::GetInstance()->iDirection == 0) ? 1.0f : -1.0f;
 
 				for (auto& enemy : enemyList)
 				{
-					if (!enemy->IsActive())
-						continue;
+					if (!enemy->IsActive()) continue;
 
 					glm::vec2 enemyPos = enemy->GetPosition();
 					glm::vec2 toEnemy = enemyPos - playerPos;
@@ -1028,12 +1034,14 @@ bool CScene2D::Update(const double dElapsedTime)
 						break;
 					}
 				}
+
 				for (auto& beetle : beetleList)
 				{
-					if (!beetle->IsActive())
-						continue;
+					if (!beetle->IsActive()) continue;
+
 					glm::vec2 beetlePos = beetle->GetPosition();
 					glm::vec2 toBeetle = beetlePos - playerPos;
+
 					if (glm::length(toBeetle) < 65.0f &&
 						toBeetle.x * dir >= 0.0f &&
 						toBeetle.y > -45.0f &&
@@ -1044,40 +1052,31 @@ bool CScene2D::Update(const double dElapsedTime)
 						break;
 					}
 				}
-
-			}
-			else if (fProjectileCooldown <= 0.0f)
-			{
-				Projectile p;
-
-				p.pos =
-					CPlayer2D::GetInstance()
-					->vec2Position;
-
-				float dir =
-					(CPlayer2D::GetInstance()->iDirection == 0)
-					? 1.0f
-					: -1.0f;
-
-				p.vel = glm::vec2(
-					dir * 100.0f,
-					0.0f
-				);
-
-				p.active = true;
-
-				projectileList.push_back(p);
-				p.lifetime = 3.0f;
-				fProjectileCooldown = 0.25f;
 			}
 		}
-	}
 
+		// 3. Handle Projectile Attack (Ranged)
+		// Removed the "else if" chain so projectile logic runs independently of whether 'E' was pressed.
+		if (!bSwordEquipped && fProjectileCooldown <= 0.0f && pMouseController->IsButtonPressed(0))
+		{
+
+			Projectile p;
+			p.pos = CPlayer2D::GetInstance()->vec2Position;
+			p.vel = arrowdir * 100.0f;
+			p.active = true;
+			p.lifetime = 3.0f; // Set this before pushing to list just to be clean
+
+			projectileList.push_back(p);
+			fProjectileCooldown = 0.25f;
+		}
+	}
+	
 	// =========================================
 	// GLIDE
 	// =========================================
 	else if (iCurrentSkill == 1)
 	{
+		bShowArrow = false;
 		bGliding =
 			pKeyboardController
 			->IsKeyDown(GLFW_KEY_E);
@@ -1098,6 +1097,7 @@ bool CScene2D::Update(const double dElapsedTime)
 	// =========================================
 	else if (iCurrentSkill == 2)
 	{
+		bShowArrow = false;
 		if (pKeyboardController->IsKeyPressed(GLFW_KEY_E))
 		{
 			bBlitz = true;
@@ -1116,6 +1116,7 @@ bool CScene2D::Update(const double dElapsedTime)
 	// =========================================
 	else if (iCurrentSkill == 4)
 	{
+		bShowArrow = false;
 		if (pKeyboardController->IsKeyPressed(GLFW_KEY_E))
 		{
 			CPlayer2D::GetInstance()->bPhantom = true;
@@ -1123,6 +1124,8 @@ bool CScene2D::Update(const double dElapsedTime)
 			CPlayer2D::GetInstance()->fPhantomTimer = 3.0f;
 		}
 	}
+	
+	
 	int maxRows =
 		pSettings->cSimpleIniA.GetIntValue(
 			"NumTiles",
@@ -1154,6 +1157,7 @@ bool CScene2D::Update(const double dElapsedTime)
 	// =========================================
 	if (iCurrentSkill == 3)
 	{
+		bShowArrow = false;
 		if (pKeyboardController->IsKeyDown(GLFW_KEY_Q))
 	{
 		for (int y = tileY + 1;
@@ -1206,6 +1210,8 @@ bool CScene2D::Update(const double dElapsedTime)
 		}
 	}
 	}
+
+	
 	// =====================================================
 	// UPDATE PROJECTILES
 	// =====================================================
@@ -1214,7 +1220,7 @@ bool CScene2D::Update(const double dElapsedTime)
 		if (!p.active)
 			continue;
 
-		p.pos += p.vel * (float)dElapsedTime;
+		p.pos +=  p.vel * (float)dElapsedTime;
 
 		p.lifetime -= (float)dElapsedTime;
 
@@ -1648,20 +1654,21 @@ void CScene2D::Render(void)
 		enemyList[i]->Render();
 		enemyList[i]->PostRender();
 	}
-	if (bKeyActive)
-	{
+
+
+	//Arrow
+	if (bShowArrow) {
 		model = glm::mat4(1.0f);
-		model = glm::translate(model, glm::vec3(vec2KeyPosition, 0.0f));
+		model =glm::translate(model, glm::vec3(vec2ArrowPos, 0.0f));
+		model = glm::rotate(model, arrowAngle, glm::vec3(0, 0, 1));
 		model = glm::scale(model, glm::vec3(25.0f, 25.0f, 1.0f));
-
-		SetMesh(pKeyMesh);
-		SetTextureID(iKeyTexture);
+		SetMesh(pArrowMesh);
+		SetTextureID(iArrowTexture);
 		SetModel(model);
-
-		CEntity2D::PreRender();
-		CEntity2D::Render();
-		CEntity2D::PostRender();
 	}
+	CEntity2D::PreRender();
+	CEntity2D::Render();
+	CEntity2D::PostRender();
 	pGUI_Scene2D->Render();
 
 }

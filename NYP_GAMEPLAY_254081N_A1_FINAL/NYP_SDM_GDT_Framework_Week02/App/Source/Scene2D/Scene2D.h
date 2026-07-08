@@ -62,6 +62,7 @@ public:
 
 	bool restarted = false;
 	bool bShowCrafting = false;
+	int enemyDied = 0;
 	bool bSwordEquipped = false;
 	float GetEquippedSwordDamage(void) const;
 	void ResetEquippedWeapon(void);
@@ -161,7 +162,7 @@ protected:
 	bool bEnemyVisible = true;
 	CPhysics2D cPhysics2D;
 	CMesh* pLineMesh;
-	int enemyDied = 0;
+
 	std::vector<CEnemy2D*> enemyList;
 	std::vector<CBeetle2D*> beetleList;
 	int iCurrentSkill = -1;
@@ -195,6 +196,11 @@ protected:
 	// Mouse Controller singleton instance
 	CMouseController* pMouseController;
 	CGUI_Scene2D* pGUI_Scene2D;
+	glm::vec2 vec2ArrowPos;
+	float arrowAngle;
+	CMesh* pArrowMesh;
+	unsigned int iArrowTexture;
+	bool bShowArrow = false;
 	bool bGameOver = false;
 	bool bYouWin = false;
 	float fBridgeBuildTimer = 0.0f;
