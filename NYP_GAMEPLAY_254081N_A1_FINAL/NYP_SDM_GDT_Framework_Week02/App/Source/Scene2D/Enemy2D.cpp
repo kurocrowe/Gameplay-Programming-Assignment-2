@@ -10,14 +10,17 @@
 #include <cmath>
 #include <iostream>
 #include <queue>
+#include <limits>
+#include <vector>
 #include "Player2D.h"
 using namespace std;
+using namespace std::placeholders;
 
 CEnemy2D::CEnemy2D()
 	: pMap2D(NULL)
 	, pSettings(NULL)
 {
-	
+
 	fSpeed = 100.0f;
 	bMoveRight = true;
 	fDamageCooldown = 1.0f; // 1 second
@@ -81,7 +84,7 @@ bool CEnemy2D::Init(glm::vec2 startPos)
 			"Image/goomba.tga",
 			true
 		);
-	
+
 	p2DMesh =
 		CMeshBuilder::GenerateQuad(
 			glm::vec4(1, 1, 1, 1),
@@ -238,102 +241,269 @@ void CEnemy2D::UpdateFSM(glm::vec2 playerPos, const double dElapsedTime)
 
 void CEnemy2D::RefreshPath(glm::vec2 playerPos)
 {
-	int enemyX = 0;
-	int enemyY = 0;
-	int playerX = 0;
-	int playerY = 0;
+	int startX = 0;
+	int startY = 0;
+	int goalX = 0;
+	int goalY = 0;
 
-	if (!pMap2D->GetTileIndexAtPosition(vec2Position, enemyX, enemyY) ||
-		!pMap2D->GetTileIndexAtPosition(playerPos, playerX, playerY))
+	if (!pMap2D->GetTileIndexAtPosition(vec2Position, startX, startY) ||
+		!pMap2D->GetTileIndexAtPosition(playerPos, goalX, goalY))
+	{
+		pathTiles.clear();
 		return;
-
-	std::vector<glm::ivec2> newPath;
-	if (FindPath(glm::ivec2(enemyX, enemyY), glm::ivec2(playerX, playerY), newPath))
-		pathTiles = newPath;
-}
-
-bool CEnemy2D::FindPath(glm::ivec2 startTile, glm::ivec2 goalTile, std::vector<glm::ivec2>& outPath)
-{
-	const int maxCols = pSettings->cSimpleIniA.GetIntValue("NumTiles", "NUM_TILES_XAXIS", 32);
-	const int maxRows = pSettings->cSimpleIniA.GetIntValue("NumTiles", "NUM_TILES_YAXIS", 24);
-	const int maxSearchDistance = 12;
-
-	struct Node
-	{
-		glm::ivec2 pos;
-		int parent;
-		int g;
-		int h;
-	};
-
-	std::vector<Node> nodes;
-	std::vector<int> open;
-	bool closed[24][32] = {};
-
-	nodes.push_back({ startTile, -1, 0, std::abs(goalTile.x - startTile.x) + std::abs(goalTile.y - startTile.y) });
-	open.push_back(0);
-
-	const glm::ivec2 dirs[4] = {
-		glm::ivec2(1, 0),
-		glm::ivec2(-1, 0),
-		glm::ivec2(0, 1),
-		glm::ivec2(0, -1)
-	};
-
-	while (!open.empty())
-	{
-		int bestOpen = 0;
-		for (int i = 1; i < (int)open.size(); ++i)
-		{
-			Node& a = nodes[open[i]];
-			Node& b = nodes[open[bestOpen]];
-			if (a.g + a.h < b.g + b.h)
-				bestOpen = i;
-		}
-
-		int currentIndex = open[bestOpen];
-		open.erase(open.begin() + bestOpen);
-		Node current = nodes[currentIndex];
-
-		if (current.pos.x < 0 || current.pos.x >= maxCols ||
-			current.pos.y < 0 || current.pos.y >= maxRows)
-			continue;
-
-		if (closed[current.pos.y][current.pos.x])
-			continue;
-		closed[current.pos.y][current.pos.x] = true;
-
-		if (current.pos == goalTile || current.g >= maxSearchDistance)
-		{
-			outPath.clear();
-			int trace = currentIndex;
-			while (trace >= 0)
-			{
-				outPath.insert(outPath.begin(), nodes[trace].pos);
-				trace = nodes[trace].parent;
-			}
-			if (!outPath.empty())
-				outPath.erase(outPath.begin());
-			return true;
-		}
-
-		for (int i = 0; i < 4; ++i)
-		{
-			glm::ivec2 next = current.pos + dirs[i];
-			if (next.x < 0 || next.x >= maxCols || next.y < 0 || next.y >= maxRows)
-				continue;
-			if (closed[next.y][next.x] || IsTileBlocked(next.y, next.x))
-				continue;
-
-			int h = std::abs(goalTile.x - next.x) + std::abs(goalTile.y - next.y);
-			nodes.push_back({ next, currentIndex, current.g + 1, h });
-			open.push_back((int)nodes.size() - 1);
-		}
 	}
 
-	return false;
+	const std::vector<glm::vec2> path = FindPathAStar(
+		glm::vec2(startX, startY),
+		glm::vec2(goalX, goalY),
+		heuristic::manhattan,
+		1);
+
+	pathTiles.clear();
+	pathTiles.reserve(path.size());
+	for (const glm::vec2& tile : path)
+		pathTiles.emplace_back((int)tile.x, (int)tile.y);
 }
 
+
+
+std::vector<glm::vec2> CEnemy2D::FindPathAStar(const glm::vec2& startPos,
+	const glm::vec2& targetPos,
+	HeuristicFunction heuristicFunc,
+	const int weight)
+{
+	// Check if the startPos and targetPost are blocked
+	if (isBlocked((unsigned int)startPos.y, (unsigned int)startPos.x) ||
+		(isBlocked((unsigned int)targetPos.y, (unsigned int)targetPos.x)))
+	{
+		cout << "Invalid start or target position." << endl;
+		// Return an empty path
+		std::vector<glm::vec2> path;
+		return path;
+	}
+
+	// Set up the variables and lists
+	vec2StartPos = startPos;
+	vec2TargetPos = targetPos;
+	iWeight = weight;
+	m_heuristic = std::bind(heuristicFunc, _1, _2, _3);
+
+	// Reset AStar lists
+	ResetAStarLists();
+
+	// Add the start pos to 2 lists
+	vCameFromList[ConvertTo1D(vec2StartPos)].parent = vec2StartPos;
+	pqOpenList.push(EnemyAStarGrid(vec2StartPos, 0));
+
+	unsigned int fNew, gNew, hNew;
+	glm::vec2 currentPos;
+
+	// Start the path finding...
+	bool pathFound = false;
+	while (!pqOpenList.empty())
+	{
+		// Get the node with the least f value
+		currentPos = pqOpenList.top().pos;
+		//cout << endl << "*** New position to check: " << currentPos.x << ", " << currentPos.y << endl;
+		//cout << "*** targetPos: " << vec2TargetPos.x << ", " << vec2TargetPos.y << endl;
+
+		// If the targetPos was reached, then quit this loop
+		if (currentPos == vec2TargetPos)
+		{
+			pathFound = true;
+			//cout << "=== Found the targetPos: " << vec2TargetPos.x << ", " << vec2TargetPos.y << endl;
+			while (pqOpenList.size() != 0)
+				pqOpenList.pop();
+			break;
+		}
+
+		pqOpenList.pop();
+		vClosedList[ConvertTo1D(currentPos)] = true;
+
+		// Check the neighbors of the current node
+		for (unsigned int i = 0; i < iNumDirections; ++i)
+		{
+			const auto neighborPos = currentPos + vDirections[i];
+			if (!isValid(neighborPos) ||
+				isBlocked((unsigned int)neighborPos.y, (unsigned int)neighborPos.x))
+			{
+				continue;
+			}
+
+			const int neighborIndex = ConvertTo1D(neighborPos);
+			if (vClosedList[neighborIndex])
+				continue;
+
+			gNew = vCameFromList[ConvertTo1D(currentPos)].g + 1;
+			hNew = m_heuristic(neighborPos, vec2TargetPos, iWeight);
+			fNew = gNew + hNew;
+
+			if (vCameFromList[neighborIndex].f == 0 || fNew < vCameFromList[neighborIndex].f)
+			{
+				//cout << "Adding to Open List: " << neighborPos.x << ", " << neighborPos.y;
+				//cout << ". [ f : " << fNew << ", g : " << gNew << ", h : " << hNew << "]" << endl;
+				pqOpenList.push(EnemyAStarGrid(neighborPos, fNew));
+				vCameFromList[neighborIndex] = { neighborPos, currentPos, fNew, gNew, hNew };
+			}
+			else
+			{
+				//cout << "Not adding this" << endl;
+			}
+		}
+		//system("pause");
+	}
+
+	return pathFound ? BuildPath() : std::vector<glm::vec2>{};
+}
+
+/**
+ @brief Build a path
+ */
+std::vector<glm::vec2> CEnemy2D::BuildPath() const
+{
+	std::vector<glm::vec2> path;
+	auto currentPos = vec2TargetPos;
+	auto currentIndex = ConvertTo1D(currentPos);
+
+	while (!(vCameFromList[currentIndex].parent == currentPos))
+	{
+		path.push_back(currentPos);
+		currentPos = vCameFromList[currentIndex].parent;
+		currentIndex = ConvertTo1D(currentPos);
+	}
+
+	// If the path has only 1 entry, then it is the the target position
+	if (path.size() == 1)
+	{
+		// if vec2StartPos is next to vec2TargetPos, then having 1 path point is OK
+		if (iNumDirections == 4)
+		{
+			if (abs(vec2TargetPos.y - vec2StartPos.y) + abs(vec2TargetPos.x - vec2StartPos.x) > 1)
+				path.clear();
+		}
+		else
+		{
+			if (abs(vec2TargetPos.y - vec2StartPos.y) + abs(vec2TargetPos.x - vec2StartPos.x) > 2)
+				path.clear();
+			else if (abs(vec2TargetPos.y - vec2StartPos.y) + abs(vec2TargetPos.x - vec2StartPos.x) > 1)
+				path.clear();
+		}
+	}
+	else
+		std::reverse(path.begin(), path.end());
+
+	return path;
+}
+
+/**
+ @brief Toggle the checks for diagonal movements
+ */
+void CEnemy2D::SetDiagonalMovement(const bool bEnable)
+{
+	iNumDirections = (bEnable) ? 8 : 4;
+}
+
+/**
+ @brief Print out the details about this class instance in the console
+ */
+void CEnemy2D::PrintSelf(void) const
+{
+	cout << endl << "CEnemy2D AStar" << endl;
+	cout << "pqOpenList: " << pqOpenList.size() << endl;
+	cout << "vCameFromList: " << vCameFromList.size() << endl;
+	cout << "vClosedList: " << vClosedList.size() << endl;
+}
+
+
+/**
+ @brief Check if a position is valid
+ */
+bool CEnemy2D::isValid(const glm::vec2& pos) const
+{
+	return (pos.x >= 0) && (pos.x < pSettings->cSimpleIniA.GetIntValue("NumTiles", "NUM_TILES_XAXIS", 32)) &&
+		(pos.y >= 0) && (pos.y < pSettings->cSimpleIniA.GetIntValue("NumTiles", "NUM_TILES_YAXIS", 24));
+}
+
+/**
+ @brief Check if a grid is blocked
+ */
+bool CEnemy2D::isBlocked(const unsigned int uiRow, const unsigned int uiCol, const bool bInvert) const
+{
+	const int rows = (int)pSettings->cSimpleIniA.GetIntValue("NumTiles", "NUM_TILES_YAXIS", 24);
+	const int cols = (int)pSettings->cSimpleIniA.GetIntValue("NumTiles", "NUM_TILES_XAXIS", 32);
+	if (uiRow >= (unsigned int)rows || uiCol >= (unsigned int)cols)
+		return true;
+
+	const int row = bInvert ? rows - (int)uiRow - 1 : (int)uiRow;
+	const int value = pMap2D->GetMapInfo(row, (int)uiCol, false);
+	return value >= 100 && value < 200;
+}
+
+/**
+ @brief Returns a 1D index based on a 2D coordinate using row-major layout
+ @param pos A const glm::vec2& variable containing the position to convert to 1D
+ @return The int value containing the 1D value
+ */
+int CEnemy2D::ConvertTo1D(const glm::vec2& pos) const
+{
+	//return (pos.y * m_dimensions.x) + pos.x;
+	return (int)((pos.y * pSettings->cSimpleIniA.GetIntValue("NumTiles", "NUM_TILES_XAXIS", 32)) + pos.x);
+}
+
+/**
+ @brief Delete AStar lists
+ @return true is successfully delete the AStar Lists, otherwise false.
+ */
+bool CEnemy2D::DeleteAStarLists(void)
+{
+	// Delete pqOpenList
+	while (pqOpenList.size() != 0)
+		pqOpenList.pop();
+	// Delete vCameFromList
+	vCameFromList.clear();
+	// Delete vClosedList
+	vClosedList.clear();
+
+	return true;
+}
+
+/**
+ @brief Reset AStar lists
+ @return true is successfully reset the AStar Lists, otherwise false.
+ */
+bool CEnemy2D::ResetAStarLists(void)
+{
+	// Delete pqOpenList
+	while (pqOpenList.size() != 0)
+		pqOpenList.pop();
+	const int rows = (int)pSettings->cSimpleIniA.GetIntValue("NumTiles", "NUM_TILES_YAXIS", 24);
+	const int cols = (int)pSettings->cSimpleIniA.GetIntValue("NumTiles", "NUM_TILES_XAXIS", 32);
+	const size_t tileCount = (size_t)rows * (size_t)cols;
+	vCameFromList.assign(tileCount, EnemyAStarNode{});
+	vClosedList.assign(tileCount, false);
+
+	return true;
+}
+
+/**
+ @brief manhattan calculation method for calculation of h
+ @return An unsigned int of the value of h
+ */
+unsigned int heuristic::manhattan(const glm::vec2& v1, const glm::vec2& v2, int weight)
+{
+	glm::vec2 delta = v2 - v1;
+	return static_cast<unsigned int>(weight * (std::abs(delta.x) + std::abs(delta.y)));
+}
+
+/**
+ @brief euclidean calculation method for calculation of h
+ @return An unsigned int of the value of h
+ */
+unsigned int heuristic::euclidean(const glm::vec2& v1, const glm::vec2& v2, int weight)
+{
+	glm::vec2 delta = v2 - v1;
+	return static_cast<unsigned int>(weight * sqrt((delta.x * delta.x) + (delta.y * delta.y)));
+}
 bool CEnemy2D::IsTileBlocked(int row, int col) const
 {
 	int tile = pMap2D->GetMapInfo(row, col, true);

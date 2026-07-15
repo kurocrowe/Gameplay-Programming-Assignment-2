@@ -29,7 +29,7 @@ CScene2D::CScene2D(void)
 	, pKeyboardController(NULL)
 	, pMouseController(NULL)
 
-	
+
 	, pArrowMesh(NULL)
 	, iArrowTexture(0)
 {
@@ -73,10 +73,10 @@ CScene2D::~CScene2D(void)
 		}
 	}
 	if (pGUI_Scene2D) {
-	
+
 		pGUI_Scene2D = NULL;
 	}
-	
+
 	// Clear out all the shaders
 	//CShaderManager::GetInstance()->Destroy();
 }
@@ -124,7 +124,7 @@ bool CScene2D::Init(void)
 		for (int i = 0; i < beetleSpawnCount; i++)
 		{
 			CBeetle2D* beetle = new CBeetle2D();
-						if (!beetle->Init(beetleSpawnPositions[i], glm::vec2(120.0f, 70.0f)))
+			if (!beetle->Init(beetleSpawnPositions[i], glm::vec2(120.0f, 70.0f)))
 				std::cout << "Beetle failed to initialise at spawn " << i << std::endl;
 			beetleList.push_back(beetle);
 		}
@@ -134,7 +134,7 @@ bool CScene2D::Init(void)
 		for (int i = 0; i < (int)beetleList.size(); i++)
 			beetleList[i]->Reset(beetleSpawnPositions[i % beetleSpawnCount], glm::vec2(120.0f, 70.0f));
 	}
-	
+
 	restarted = true;
 
 	pLineTexture = CImageLoader::GetInstance()->LoadTextureGetID("Image/grapple.tga", true);
@@ -160,14 +160,14 @@ bool CScene2D::Init(void)
 		return false;
 	}
 	// Load the map into an array
-	if (pMap2D->LoadMap("Maps/DX1227_Map_Level_01.csv",0) == false)
+	if (pMap2D->LoadMap("Maps/DX1227_Map_Level_01.csv", 0) == false)
 	{
 		// The loading of a map has failed. Return false
 		return false;
 	}
 	pMap2D->SetMapInfo(5, 10, 50, true);
 	std::cout << "Bomb at (5,10): " << pMap2D->GetMapInfo(5, 10) << std::endl;
-	
+
 	// Load the map into an array
 	if (pMap2D->LoadMap("Maps/DX1227_Map_Level_02.csv", 1) == false)
 	{
@@ -175,7 +175,7 @@ bool CScene2D::Init(void)
 		return false;
 	}
 
-	
+
 	std::vector<glm::ivec3> mergedTiles;
 	pMap2D->SetCurrentLevel(1);
 	for (int row = 0; row < 24; ++row)
@@ -381,7 +381,31 @@ bool CScene2D::Init(void)
 	if (pItem == NULL)
 		pItem = pInventoryManager->Add("Bow", NULL, 1, 1);
 	pItem->vec2Size = glm::vec2(32, 32);
+	pItem = pInventoryManager->GetItem("Gold");
+	if (pItem == NULL)
+		pItem = pInventoryManager->Add("Gold", "Image/yellow.tga", 99, 0);
+	pItem->vec2Size = glm::vec2(32, 32);
 
+	pItem = pInventoryManager->GetItem("Stone");
+	if (pItem == NULL)
+		pItem = pInventoryManager->Add("Stone", "Image/tile.png", 99, 0);
+	pItem->vec2Size = glm::vec2(32, 32);
+
+	pItem = pInventoryManager->GetItem("StoneSword");
+	if (pItem == NULL)
+		pItem = pInventoryManager->Add("StoneSword", "Image/sword.png", 1, 0);
+	pItem->vec2Size = glm::vec2(32, 32);
+
+	pItem = pInventoryManager->GetItem("GoldSword");
+	if (pItem == NULL)
+		pItem = pInventoryManager->Add("GoldSword", "Image/sword.png", 1, 0);
+	pItem->vec2Size = glm::vec2(32, 32);
+	CInventoryItem* pTree = pInventoryManager->GetItem("Tree");
+
+	if (pTree == NULL)
+		pTree = pInventoryManager->Add("Tree", NULL, 99, 99);
+	else
+		pTree->iItemCount = 99;
 	return true;
 }
 
@@ -390,7 +414,11 @@ void CScene2D::RenderCraftingScreen(void)
 	CInventoryManager* pInventoryManager = CInventoryManager::GetInstance();
 	CInventoryItem* pTree = pInventoryManager->GetItem("Tree");
 	CInventoryItem* pStick = pInventoryManager->GetItem("Stick");
+	CInventoryItem* pGold = pInventoryManager->GetItem("Gold");
+	CInventoryItem* pStone = pInventoryManager->GetItem("Stone");
 	CInventoryItem* pSword = pInventoryManager->GetItem("WoodenSword");
+	CInventoryItem* pStoneSword = pInventoryManager->GetItem("StoneSword");
+	CInventoryItem* pGoldSword = pInventoryManager->GetItem("GoldSword");
 	CInventoryItem* pBow = pInventoryManager->GetItem("Bow");
 
 	int* craftSlots[9] =
@@ -406,43 +434,47 @@ void CScene2D::RenderCraftingScreen(void)
 	ImGui::Separator();
 
 	auto DrawInventorySlot = [](const char* name, CInventoryItem* item, int itemID, unsigned int textureOverride)
-	{
-		if (item == NULL)
-			return;
-
-		ImGui::BeginGroup();
-		unsigned int textureID = textureOverride != 0 ? textureOverride : item->GetTextureID();
-		ImGui::PushID(name);
-		if (textureID != 0)
 		{
-			ImGui::ImageButton(
-				(void*)(intptr_t)textureID,
-				ImVec2(48.0f, 48.0f),
-				ImVec2(0, 1),
-				ImVec2(1, 0)
-			);
-		}
-		else
-		{
-			ImGui::Button(name, ImVec2(48.0f, 48.0f));
-		}
+			if (item == NULL)
+				return;
 
-		if (item->GetCount() > 0 &&
-			ImGui::BeginDragDropSource(ImGuiDragDropFlags_SourceAllowNullID))
-		{
-			ImGui::SetDragDropPayload("CRAFT_ITEM", &itemID, sizeof(int));
-			ImGui::Text("%s", name);
-			ImGui::EndDragDropSource();
-		}
-		ImGui::PopID();
+			ImGui::BeginGroup();
+			unsigned int textureID = textureOverride != 0 ? textureOverride : item->GetTextureID();
+			ImGui::PushID(name);
+			if (textureID != 0)
+			{
+				ImGui::ImageButton(
+					(void*)(intptr_t)textureID,
+					ImVec2(48.0f, 48.0f),
+					ImVec2(0, 1),
+					ImVec2(1, 0)
+				);
+			}
+			else
+			{
+				ImGui::Button(name, ImVec2(48.0f, 48.0f));
+			}
 
-		ImGui::Text("%s x%d", name, item->GetCount());
-		ImGui::EndGroup();
-	};
+			if (item->GetCount() > 0 &&
+				ImGui::BeginDragDropSource(ImGuiDragDropFlags_SourceAllowNullID))
+			{
+				ImGui::SetDragDropPayload("CRAFT_ITEM", &itemID, sizeof(int));
+				ImGui::Text("%s", name);
+				ImGui::EndDragDropSource();
+			}
+			ImGui::PopID();
+
+			ImGui::Text("%s x%d", name, item->GetCount());
+			ImGui::EndGroup();
+		};
 
 	DrawInventorySlot("Tree", pTree, 1, 0);
 	ImGui::SameLine();
 	DrawInventorySlot("Stick", pStick, 2, iStickTexture);
+	ImGui::SameLine();
+	DrawInventorySlot("Gold", pGold, 3, 0);
+	ImGui::SameLine();
+	DrawInventorySlot("Stone", pStone, 4, 0);
 
 	ImGui::Spacing();
 	ImGui::Text("Crafting Grid");
@@ -469,6 +501,16 @@ void CScene2D::RenderCraftingScreen(void)
 			textureID = iStickTexture;
 			label = "Stick";
 		}
+		else if (*craftSlots[i] == 3)
+		{
+			textureID = pGold ? pGold->GetTextureID() : 0;
+			label = "Gold";
+		}
+		else if (*craftSlots[i] == 4)
+		{
+			textureID = pStone ? pStone->GetTextureID() : 0;
+			label = "Stone";
+		}
 
 		ImGui::Button("##CraftSlot", ImVec2(64.0f, 64.0f));
 
@@ -490,7 +532,7 @@ void CScene2D::RenderCraftingScreen(void)
 			if (const ImGuiPayload* payload = ImGui::AcceptDragDropPayload("CRAFT_ITEM"))
 			{
 				int droppedItem = *(const int*)payload->Data;
-				if (droppedItem == 1 || droppedItem == 2)
+				if (droppedItem >= 1 && droppedItem <= 4)
 					*craftSlots[i] = droppedItem;
 			}
 			ImGui::EndDragDropTarget();
@@ -508,29 +550,89 @@ void CScene2D::RenderCraftingScreen(void)
 
 	int treeSlots = 0;
 	int stickSlots = 0;
+	int goldSlots = 0;
+	int stoneSlots = 0;
 	for (int i = 0; i < 9; i++)
 	{
 		if (*craftSlots[i] == 1)
 			treeSlots++;
 		else if (*craftSlots[i] == 2)
 			stickSlots++;
+		else if (*craftSlots[i] == 3)
+			goldSlots++;
+		else if (*craftSlots[i] == 4)
+			stoneSlots++;
 	}
 
 	bool canCraftStick =
 		treeSlots == 2 &&
 		stickSlots == 0 &&
+		goldSlots == 0 &&
+		stoneSlots == 0 &&
 		pTree && pTree->GetCount() >= 2 &&
 		pStick && pStick->GetCount() < pStick->GetMaxCount();
 
 	bool canCraftSword =
 		treeSlots == 2 &&
 		stickSlots == 1 &&
+		goldSlots == 0 &&
+		stoneSlots == 0 &&
 		pTree && pTree->GetCount() >= 2 &&
 		pStick && pStick->GetCount() >= 1 &&
 		pSword && pSword->GetCount() < pSword->GetMaxCount();
 
+	bool canCraftStoneSword =
+		treeSlots == 0 &&
+		stickSlots == 1 &&
+		stoneSlots == 2 &&
+		goldSlots == 0 &&
+		pStick && pStick->GetCount() >= 1 &&
+		pStone && pStone->GetCount() >= 2 &&
+		pStoneSword && pStoneSword->GetCount() < pStoneSword->GetMaxCount();
+
+	bool canCraftGoldSword =
+		treeSlots == 0 &&
+		stickSlots == 1 &&
+		goldSlots == 2 &&
+		stoneSlots == 0 &&
+		pStick && pStick->GetCount() >= 1 &&
+		pGold && pGold->GetCount() >= 2 &&
+		pGoldSword && pGoldSword->GetCount() < pGoldSword->GetMaxCount();
+
 	ImGui::Spacing();
-	if (canCraftSword)
+	if (canCraftGoldSword)
+	{
+		unsigned int textureID = pGoldSword->GetTextureID();
+		ImGui::Image(
+			(void*)(intptr_t)(textureID != 0 ? textureID : iSwordTexture),
+			ImVec2(48.0f, 48.0f), ImVec2(0, 1), ImVec2(1, 0));
+		ImGui::SameLine();
+		if (ImGui::Button("Craft Gold Sword"))
+		{
+			pStick->Remove(1);
+			pGold->Remove(2);
+			pGoldSword->Add(1);
+			for (int i = 0; i < 9; i++)
+				iCraftSlots[i] = 0;
+		}
+	}
+	else if (canCraftStoneSword)
+	{
+		unsigned int textureID = pStoneSword->GetTextureID();
+		ImGui::Image(
+			(void*)(intptr_t)(textureID != 0 ? textureID : iSwordTexture),
+			ImVec2(48.0f, 48.0f), ImVec2(0, 1), ImVec2(1, 0));
+		ImGui::SameLine();
+		if (ImGui::Button("Craft Stone Sword"))
+		{
+			pStick->Remove(1);
+			pStone->Remove(2);
+			pStoneSword->Add(1);
+			for (int i = 0; i < 9; i++)
+				iCraftSlots[i] = 0;
+		}
+	}
+	else if (canCraftSword)
 	{
 		ImGui::Image(
 			(void*)(intptr_t)iSwordTexture,
@@ -570,6 +672,8 @@ void CScene2D::RenderCraftingScreen(void)
 		ImGui::Text("Recipes:");
 		ImGui::Text("2 Trees = 1 Stick");
 		ImGui::Text("1 Stick + 2 Trees = Wooden Sword");
+		ImGui::Text("1 Stick + 2 Stone = Stone Sword");
+		ImGui::Text("1 Stick + 2 Gold = Gold Sword");
 	}
 
 	ImGui::Spacing();
@@ -588,6 +692,37 @@ void CScene2D::RenderCraftingScreen(void)
 		if (ImGui::Button("Equip Sword"))
 		{
 			bSwordEquipped = true;
+			iEquippedSwordTier = 1;
+			iTextureID1 = iSwordAbilityTexture;
+		}
+	}
+
+	if (pStoneSword && pStoneSword->GetCount() > 0)
+	{
+		unsigned int textureID = pStoneSword->GetTextureID();
+		ImGui::Image(
+			(void*)(intptr_t)(textureID != 0 ? textureID : iSwordTexture),
+			ImVec2(48.0f, 48.0f), ImVec2(0, 1), ImVec2(1, 0));
+		ImGui::SameLine();
+		if (ImGui::Button("Equip Stone Sword"))
+		{
+			bSwordEquipped = true;
+			iEquippedSwordTier = 2;
+			iTextureID1 = iSwordAbilityTexture;
+		}
+	}
+
+	if (pGoldSword && pGoldSword->GetCount() > 0)
+	{
+		unsigned int textureID = pGoldSword->GetTextureID();
+		ImGui::Image(
+			(void*)(intptr_t)(textureID != 0 ? textureID : iSwordTexture),
+			ImVec2(48.0f, 48.0f), ImVec2(0, 1), ImVec2(1, 0));
+		ImGui::SameLine();
+		if (ImGui::Button("Equip Gold Sword"))
+		{
+			bSwordEquipped = true;
+			iEquippedSwordTier = 3;
 			iTextureID1 = iSwordAbilityTexture;
 		}
 	}
@@ -727,9 +862,9 @@ void CScene2D::RenderShopScreen(void)
 	CInventoryManager* pInventoryManager = CInventoryManager::GetInstance();
 	CInventoryItem* pTree = pInventoryManager->GetItem("Tree");
 	CInventoryItem* pGold = pInventoryManager->GetItem("Gold");
-	CInventoryItem* pBow = pInventoryManager->GetItem("Bow");
-	if (pBow == NULL)
-		pBow = pInventoryManager->Add("Bow", NULL, 1, 1);
+	CInventoryItem* pStone = pInventoryManager->GetItem("Stone");
+	if (pStone == NULL)
+		pStone = pInventoryManager->Add("Stone", "Image/stone.tga", 99, 0);
 
 	ImGuiWindowFlags shopFlags =
 		ImGuiWindowFlags_NoResize |
@@ -745,13 +880,18 @@ void CScene2D::RenderShopScreen(void)
 
 	int treeCount = pTree ? pTree->GetCount() : 0;
 	int goldCount = pGold ? pGold->GetCount() : 0;
+	int stoneCount = pStone ? pStone->GetCount() : 0;
 	ImGui::Text("Tree: %d", treeCount);
 	ImGui::Text("Gold: %d", goldCount);
+	ImGui::Text("Stone: %d", stoneCount);
 
-	if (ImGui::Button("Buy Bow - 2 Tree") && pTree && pTree->GetCount() >= 2)
+	if (ImGui::Button("Buy Stone - 2 Tree") &&
+		pTree && pStone &&
+		pTree->GetCount() >= 2 &&
+		pStone->GetCount() < pStone->GetMaxCount())
 	{
 		pTree->Remove(2);
-		pBow->Add(1);
+		pStone->Add(1);
 		fGipsyChestOpenTimer = 0.8f;
 	}
 
@@ -815,14 +955,14 @@ bool CScene2D::Update(const double dElapsedTime)
 		return true;
 	}
 	// In Scene2D.cpp UPDATE()
-	
+
 	for (int i = 0; i < enemyList.size(); i++)
 	{
 		if (!enemyList[i]->IsActive())
 			continue;
 		enemyList[i]->Update(
 			dElapsedTime,
-			pPlayer2D->vec2Position,enemyList
+			pPlayer2D->vec2Position, enemyList
 		);
 	}
 	for (int i = 0; i < beetleList.size(); i++)
@@ -858,58 +998,58 @@ bool CScene2D::Update(const double dElapsedTime)
 	timer += dElapsedTime;
 	timer *= 1.3;
 	CInventoryItem* pTree = CInventoryManager::GetInstance()->GetItem("Tree");
-		if (enemyDied>=5) {
-			if (timer >= 1.0 && spawned < 5)
-			{
-				pMap2D->SetMapInfo(
-					2 + spawned + 3, // row
-					25,          // column
-					101,
-					true
-				);
+	if (enemyDied >= 5) {
+		if (timer >= 1.0 && spawned < 5)
+		{
+			pMap2D->SetMapInfo(
+				2 + spawned + 3, // row
+				25,          // column
+				101,
+				true
+			);
 
 
-				spawned++;
-				timer = 0.0f;
-				std::cout << "Spawned tile " << spawned << std::endl;
-			}
-
-			if (timer >= 3.0f && spawned < 8)
-			{
-				pMap2D->SetMapInfo(
-					5, // row
-					18 + spawned + 3,          // column
-					101,
-					true
-				);
-				pMap2D->SetMapInfo(
-					9, // row
-					18 + spawned + 3,          // column
-					101,
-					true
-				);
-				timer = 0.0f;
-				spawned++;
-
-				std::cout << "Spawned tile " << spawned << std::endl;
-			}
-
-			if (timer >= 5.0f && spawned < 13)
-			{
-
-				pMap2D->SetMapInfo(
-					2 + spawned + 3 - 8, // row
-					28,          // column
-					101,
-					true
-				);
-				timer = 0.0f;
-				spawned++;
-				std::cout << "Spawned tile " << spawned << std::endl;
-			}
-
+			spawned++;
+			timer = 0.0f;
+			std::cout << "Spawned tile " << spawned << std::endl;
 		}
-	
+
+		if (timer >= 3.0f && spawned < 8)
+		{
+			pMap2D->SetMapInfo(
+				5, // row
+				18 + spawned + 3,          // column
+				101,
+				true
+			);
+			pMap2D->SetMapInfo(
+				9, // row
+				18 + spawned + 3,          // column
+				101,
+				true
+			);
+			timer = 0.0f;
+			spawned++;
+
+			std::cout << "Spawned tile " << spawned << std::endl;
+		}
+
+		if (timer >= 5.0f && spawned < 13)
+		{
+
+			pMap2D->SetMapInfo(
+				2 + spawned + 3 - 8, // row
+				28,          // column
+				101,
+				true
+			);
+			timer = 0.0f;
+			spawned++;
+			std::cout << "Spawned tile " << spawned << std::endl;
+		}
+
+	}
+
 	// =====================================================
 	//  MOUSE
 	// =====================================================
@@ -998,7 +1138,7 @@ bool CScene2D::Update(const double dElapsedTime)
 // PROJECTILE
 
 // =========================================
-	glm::vec2 mousePos = { pMouseController->GetMousePositionX(), 600.0f-pMouseController->GetMousePositionY() };
+	glm::vec2 mousePos = { pMouseController->GetMousePositionX(), 600.0f - pMouseController->GetMousePositionY() };
 	vec2ArrowPos = pPlayer2D->vec2Position;
 	glm::vec2 arrowdir = glm::normalize(mousePos - vec2ArrowPos);
 	arrowAngle = atan2(arrowdir.y, arrowdir.x);
@@ -1070,7 +1210,7 @@ bool CScene2D::Update(const double dElapsedTime)
 			fProjectileCooldown = 0.25f;
 		}
 	}
-	
+
 	// =========================================
 	// GLIDE
 	// =========================================
@@ -1124,8 +1264,8 @@ bool CScene2D::Update(const double dElapsedTime)
 			CPlayer2D::GetInstance()->fPhantomTimer = 3.0f;
 		}
 	}
-	
-	
+
+
 	int maxRows =
 		pSettings->cSimpleIniA.GetIntValue(
 			"NumTiles",
@@ -1159,59 +1299,59 @@ bool CScene2D::Update(const double dElapsedTime)
 	{
 		bShowArrow = false;
 		if (pKeyboardController->IsKeyDown(GLFW_KEY_Q))
-	{
-		for (int y = tileY + 1;
-			y < tileY + 8;
-			y++)
 		{
-			if (y < 0 || y >= maxRows)
-				continue;
-
-			if (tileX < 0 || tileX >= maxCols)
-				continue;
-
-			int mapY = maxRows - 1 - y;
-
-			if (mapY < 0 || mapY >= maxRows)
-				continue;
-
-			if (pMap2D->GetMapInfo(mapY, tileX) == 100)
+			for (int y = tileY + 1;
+				y < tileY + 8;
+				y++)
 			{
-				bPreparingGrapple = true;
+				if (y < 0 || y >= maxRows)
+					continue;
 
-				vec2PendingGrapple =
-					glm::vec2(
-						tileX * pMap2D->GetTileSize().x
-						+ pMap2D->GetTileHalfSize().x,
+				if (tileX < 0 || tileX >= maxCols)
+					continue;
 
-						y * pMap2D->GetTileSize().y
-						+ pMap2D->GetTileHalfSize().y
-					);
+				int mapY = maxRows - 1 - y;
 
-				break;
+				if (mapY < 0 || mapY >= maxRows)
+					continue;
+
+				if (pMap2D->GetMapInfo(mapY, tileX) == 100)
+				{
+					bPreparingGrapple = true;
+
+					vec2PendingGrapple =
+						glm::vec2(
+							tileX * pMap2D->GetTileSize().x
+							+ pMap2D->GetTileHalfSize().x,
+
+							y * pMap2D->GetTileSize().y
+							+ pMap2D->GetTileHalfSize().y
+						);
+
+					break;
+				}
 			}
 		}
-	}
 
 		// =========================================
 		// RELEASE Q
 		// =========================================
 		if (pKeyboardController->IsKeyReleased(GLFW_KEY_Q))
-	{
-		if (bPreparingGrapple)
 		{
-			bPreparingGrapple = false;
+			if (bPreparingGrapple)
+			{
+				bPreparingGrapple = false;
 
-			CPlayer2D::GetInstance()->bGrappling =
-				true;
+				CPlayer2D::GetInstance()->bGrappling =
+					true;
 
-			CPlayer2D::GetInstance()->vec2GrappleTarget =
-				vec2PendingGrapple;
+				CPlayer2D::GetInstance()->vec2GrappleTarget =
+					vec2PendingGrapple;
+			}
 		}
 	}
-	}
 
-	
+
 	// =====================================================
 	// UPDATE PROJECTILES
 	// =====================================================
@@ -1220,7 +1360,7 @@ bool CScene2D::Update(const double dElapsedTime)
 		if (!p.active)
 			continue;
 
-		p.pos +=  p.vel * (float)dElapsedTime;
+		p.pos += p.vel * (float)dElapsedTime;
 
 		p.lifetime -= (float)dElapsedTime;
 
@@ -1264,9 +1404,9 @@ bool CScene2D::Update(const double dElapsedTime)
 	}
 
 
-// =====================================================
-// ?? GLIDE UPDATE
-// =====================================================
+	// =====================================================
+	// ?? GLIDE UPDATE
+	// =====================================================
 	if (bGliding)
 	{
 		if (CPlayer2D::GetInstance()
@@ -1359,13 +1499,13 @@ bool CScene2D::Update(const double dElapsedTime)
 		ImGui::SetWindowPos(ImVec2(300.0f, 250.0f));
 		ImGui::SetWindowFontScale(3.0f);
 
-	
+
 		if (bGameOver)
 			CPlayer2D::GetInstance()->active = false;
-			ImGui::TextColored(ImVec4(1, 0, 0, 1), "GAME OVER\n\n\n'Press R to \nRestart'");
+		ImGui::TextColored(ImVec4(1, 0, 0, 1), "GAME OVER\n\n\n'Press R to \nRestart'");
 
 		ImGui::End();
-		
+
 	}
 
 	if (bYouWin)
@@ -1659,7 +1799,7 @@ void CScene2D::Render(void)
 	//Arrow
 	if (bShowArrow) {
 		model = glm::mat4(1.0f);
-		model =glm::translate(model, glm::vec3(vec2ArrowPos, 0.0f));
+		model = glm::translate(model, glm::vec3(vec2ArrowPos, 0.0f));
 		model = glm::rotate(model, arrowAngle, glm::vec3(0, 0, 1));
 		model = glm::scale(model, glm::vec3(25.0f, 25.0f, 1.0f));
 		SetMesh(pArrowMesh);
