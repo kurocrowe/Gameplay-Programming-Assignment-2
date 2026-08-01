@@ -133,7 +133,8 @@ bool CEnemy2D::Reset(glm::vec2 startPos)
 }
 bool CEnemy2D::Update(const double dElapsedTime, glm::vec2 playerPos, const std::vector<CEnemy2D*>& enemyList)
 {
-	vec2MovementVelocity.x = 0.0f;
+	// Clear both axes so ladder velocity does not remain after climbing.
+	vec2MovementVelocity = glm::vec2(0.0f);
 
 	if (fDamageTimer > 0.0f)
 		fDamageTimer -= (float)dElapsedTime;
@@ -142,19 +143,24 @@ bool CEnemy2D::Update(const double dElapsedTime, glm::vec2 playerPos, const std:
 
 	UpdateFSM(playerPos, dElapsedTime);
 
-	const float separationDistance = 80.0f;
-	const float pushStrength = 140.0f;
-	for (CEnemy2D* otherEnemy : enemyList)
+	// Separation is disabled while climbing so nearby enemies cannot push this
+	// enemy away from the centre of the ladder.
+	if (eFSMState != FSMState::CLIMB)
 	{
-		if (otherEnemy == this || otherEnemy == NULL || !otherEnemy->IsActive())
-			continue;
-
-		glm::vec2 offset = vec2Position - otherEnemy->vec2Position;
-		float d = glm::length(offset);
-		if (d > 0.0f && d < separationDistance)
+		const float separationDistance = 80.0f;
+		const float pushStrength = 140.0f;
+		for (CEnemy2D* otherEnemy : enemyList)
 		{
-			float pushAmount = (separationDistance - d) / separationDistance;
-			vec2MovementVelocity.x += (offset.x < 0.0f ? -1.0f : 1.0f) * pushStrength * pushAmount;
+			if (otherEnemy == this || otherEnemy == NULL || !otherEnemy->IsActive())
+				continue;
+
+			glm::vec2 offset = vec2Position - otherEnemy->vec2Position;
+			float d = glm::length(offset);
+			if (d > 0.0f && d < separationDistance)
+			{
+				float pushAmount = (separationDistance - d) / separationDistance;
+				vec2MovementVelocity.x += (offset.x < 0.0f ? -1.0f : 1.0f) * pushStrength * pushAmount;
+			}
 		}
 	}
 
@@ -178,65 +184,87 @@ bool CEnemy2D::Update(const double dElapsedTime, glm::vec2 playerPos, const std:
 
 void CEnemy2D::UpdateFSM(glm::vec2 playerPos, const double dElapsedTime)
 {
-	float distance = glm::distance(playerPos, vec2Position);
+	const float distance = glm::distance(playerPos, vec2Position);
+	const bool playerDetected = distance < 300.0f;
 
-	if (distance < 220.0f && std::abs(playerPos.y - vec2Position.y) < 90.0f)
-		eFSMState = FSMState::CHASE;
-	else
-		eFSMState = FSMState::PATROL;
+	eFSMState = playerDetected ? FSMState::CHASE : FSMState::PATROL;
 
-	fPathRefreshTimer -= (float)dElapsedTime;
-	if (eFSMState == FSMState::CHASE && fPathRefreshTimer <= 0.0f)
+	fPathRefreshTimer -= static_cast<float>(dElapsedTime);
+	if (playerDetected && fPathRefreshTimer <= 0.0f)
 	{
 		RefreshPath(playerPos);
-		fPathRefreshTimer = 0.45f;
+		fPathRefreshTimer = 0.35f;
+	}
+
+	// Discard every path node already reached by the enemy.
+	while (!pathTiles.empty())
+	{
+		const glm::ivec2 tile = pathTiles.front();
+		const glm::vec2 tilePosition(
+			tile.x * pMap2D->GetTileSize().x + pMap2D->GetTileHalfSize().x,
+			tile.y * pMap2D->GetTileSize().y + pMap2D->GetTileHalfSize().y);
+
+		if (glm::distance(tilePosition, vec2Position) >= 12.0f)
+			break;
+
+		pathTiles.erase(pathTiles.begin());
+	}
+
+	if (playerDetected && !pathTiles.empty())
+	{
+		const glm::ivec2 nextTile = pathTiles.front();
+		const glm::vec2 nextPosition(
+			nextTile.x * pMap2D->GetTileSize().x + pMap2D->GetTileHalfSize().x,
+			nextTile.y * pMap2D->GetTileSize().y + pMap2D->GetTileHalfSize().y);
+		const glm::vec2 difference = nextPosition - vec2Position;
+
+		// A vertical A* step is followed as a CLIMB action.
+		if (std::abs(difference.y) > 6.0f &&
+			(IsOnLadder() || IsLadderTile(nextTile.y, nextTile.x)))
+		{
+			eFSMState = FSMState::CLIMB;
+
+			const float ladderCentreX =
+				nextTile.x * pMap2D->GetTileSize().x + pMap2D->GetTileHalfSize().x;
+			const float horizontalDifference = ladderCentreX - vec2Position.x;
+
+			if (std::abs(horizontalDifference) > 2.0f)
+			{
+				vec2MovementVelocity.x =
+					(horizontalDifference > 0.0f ? 1.0f : -1.0f) * fSpeed * 0.65f;
+			}
+			else
+			{
+				vec2Position.x = ladderCentreX;
+				vec2MovementVelocity.x = 0.0f;
+			}
+
+			vec2MovementVelocity.y =
+				(difference.y > 0.0f ? 1.0f : -1.0f) * fSpeed * 0.75f;
+			return;
+		}
+
+		const float direction = difference.x >= 0.0f ? 1.0f : -1.0f;
+		bMoveRight = direction > 0.0f;
+		vec2MovementVelocity.x = direction * fSpeed * 1.15f;
+		return;
+	}
+
+	if (eFSMState == FSMState::CHASE)
+	{
+		const float direction = playerPos.x >= vec2Position.x ? 1.0f : -1.0f;
+		bMoveRight = direction > 0.0f;
+		vec2MovementVelocity.x = direction * fSpeed * 1.15f;
+		return;
 	}
 
 	float direction = bMoveRight ? 1.0f : -1.0f;
-
-	if (eFSMState == FSMState::CHASE && !pathTiles.empty())
+	if (HasWallAhead(direction) || !HasGroundAhead(direction))
 	{
-		glm::ivec2 nextTile = pathTiles.front();
-		glm::vec2 nextPos(
-			nextTile.x * pMap2D->GetTileSize().x + pMap2D->GetTileHalfSize().x,
-			nextTile.y * pMap2D->GetTileSize().y + pMap2D->GetTileHalfSize().y);
-
-		if (glm::distance(nextPos, vec2Position) < 18.0f)
-			pathTiles.erase(pathTiles.begin());
-
-		if (!pathTiles.empty())
-			direction = (nextPos.x >= vec2Position.x) ? 1.0f : -1.0f;
-		else
-			direction = (playerPos.x >= vec2Position.x) ? 1.0f : -1.0f;
+		bMoveRight = !bMoveRight;
+		direction = bMoveRight ? 1.0f : -1.0f;
 	}
-	else if (eFSMState == FSMState::CHASE)
-	{
-		direction = (playerPos.x >= vec2Position.x) ? 1.0f : -1.0f;
-	}
-
-	if (eFSMState == FSMState::PATROL)
-	{
-		if (HasWallAhead(direction) || !HasGroundAhead(direction))
-		{
-			bMoveRight = !bMoveRight;
-			direction = bMoveRight ? 1.0f : -1.0f;
-		}
-		vec2MovementVelocity.x = direction * fSpeed * 0.55f;
-	}
-	else
-	{
-		bMoveRight = direction > 0.0f;
-		vec2MovementVelocity.x = direction * fSpeed * 1.15f;
-
-		if (HasWallAhead(direction) || !HasGroundAhead(direction))
-		{
-			bMoveRight = !bMoveRight;
-			direction = bMoveRight ? 1.0f : -1.0f;
-			eFSMState = FSMState::PATROL;
-			vec2MovementVelocity.x = direction * fSpeed * 0.55f;
-		}
-	}
-
+	vec2MovementVelocity.x = direction * fSpeed * 0.55f;
 }
 
 void CEnemy2D::RefreshPath(glm::vec2 playerPos)
@@ -324,6 +352,23 @@ std::vector<glm::vec2> CEnemy2D::FindPathAStar(const glm::vec2& startPos,
 		for (unsigned int i = 0; i < iNumDirections; ++i)
 		{
 			const auto neighborPos = currentPos + vDirections[i];
+
+			// Enemies may change grid rows only when the current or destination
+			// tile is a ladder. This prevents A* from routing vertically through air.
+			const bool verticalMovement =
+				static_cast<int>(neighborPos.x) == static_cast<int>(currentPos.x) &&
+				static_cast<int>(neighborPos.y) != static_cast<int>(currentPos.y);
+			if (verticalMovement)
+			{
+				const bool currentIsLadder = IsLadderTile(
+					static_cast<int>(currentPos.y), static_cast<int>(currentPos.x));
+				const bool neighbourIsLadder = IsLadderTile(
+					static_cast<int>(neighborPos.y), static_cast<int>(neighborPos.x));
+
+				if (!currentIsLadder && !neighbourIsLadder)
+					continue;
+			}
+
 			if (!isValid(neighborPos) ||
 				isBlocked((unsigned int)neighborPos.y, (unsigned int)neighborPos.x))
 			{
@@ -434,8 +479,12 @@ bool CEnemy2D::isBlocked(const unsigned int uiRow, const unsigned int uiCol, con
 	if (uiRow >= (unsigned int)rows || uiCol >= (unsigned int)cols)
 		return true;
 
-	const int row = bInvert ? rows - (int)uiRow - 1 : (int)uiRow;
-	const int value = pMap2D->GetMapInfo(row, (int)uiCol, false);
+	const int value = pMap2D->GetMapInfo((int)uiRow, (int)uiCol, true);
+
+	// Tile 105 is a ladder and must remain traversable for A*.
+	if (value == 105)
+		return false;
+
 	return value >= 100 && value < 200;
 }
 
@@ -504,6 +553,39 @@ unsigned int heuristic::euclidean(const glm::vec2& v1, const glm::vec2& v2, int 
 	glm::vec2 delta = v2 - v1;
 	return static_cast<unsigned int>(weight * sqrt((delta.x * delta.x) + (delta.y * delta.y)));
 }
+
+bool CEnemy2D::IsLadderTile(int row, int col) const
+{
+	const int rows = (int)pSettings->cSimpleIniA.GetIntValue(
+		"NumTiles", "NUM_TILES_YAXIS", 24);
+	const int cols = (int)pSettings->cSimpleIniA.GetIntValue(
+		"NumTiles", "NUM_TILES_XAXIS", 32);
+
+	if (row < 0 || row >= rows || col < 0 || col >= cols)
+		return false;
+
+	return pMap2D->GetMapInfo(row, col, true) == 105;
+}
+
+bool CEnemy2D::IsOnLadder() const
+{
+	int col = 0;
+	int row = 0;
+	if (pMap2D->GetTileIndexAtPosition(vec2Position, col, row) &&
+		IsLadderTile(row, col))
+	{
+		return true;
+	}
+
+	// Checking the feet lets the FSM enter a ladder cleanly from a platform.
+	const glm::vec2 feetPosition =
+		vec2Position - glm::vec2(0.0f, vec2HalfSize.y * 0.75f);
+	if (pMap2D->GetTileIndexAtPosition(feetPosition, col, row))
+		return IsLadderTile(row, col);
+
+	return false;
+}
+
 bool CEnemy2D::IsTileBlocked(int row, int col) const
 {
 	int tile = pMap2D->GetMapInfo(row, col, true);
@@ -538,6 +620,22 @@ void CEnemy2D::Jump(void)
 
 void CEnemy2D::ApplyMapCollision(const double dElapsedTime)
 {
+	if (eFSMState == FSMState::CLIMB)
+	{
+		// Gravity is disabled during a ladder action.
+		cPhysics2D.SetHorizontalStatus(
+			(std::abs(vec2MovementVelocity.x) > 0.01f)
+			? CPhysics2D::HORIZONTALSTATUS::WALK
+			: CPhysics2D::HORIZONTALSTATUS::IDLE);
+		cPhysics2D.SetVerticalStatus(CPhysics2D::VERTICALSTATUS::IDLE);
+		cPhysics2D.SetInitialVelocity(glm::vec2(0.0f));
+		cPhysics2D.SetFinalVelocity(glm::vec2(0.0f));
+
+		vec2Position += vec2MovementVelocity * static_cast<float>(dElapsedTime);
+		pMap2D->Constraint(vec2Position);
+		return;
+	}
+
 	cPhysics2D.SetHorizontalStatus(
 		(std::abs(vec2MovementVelocity.x) > 0.01f)
 		? CPhysics2D::HORIZONTALSTATUS::WALK

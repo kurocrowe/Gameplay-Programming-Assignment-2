@@ -95,8 +95,10 @@ private:
     enum class FSMState
     {
         PATROL,
-        CHASE
+        CHASE,
+        CLIMB
     };
+
 
     void UpdateFSM(glm::vec2 playerPos, double dElapsedTime);
     void RefreshPath(glm::vec2 playerPos);
@@ -113,7 +115,8 @@ private:
     int ConvertTo1D(const glm::vec2& pos) const;
     bool DeleteAStarLists();
     bool ResetAStarLists();
-
+    bool IsLadderTile(int row, int col) const;
+    bool IsOnLadder() const;
     bool IsTileBlocked(int row, int column) const;
     bool HasWallAhead(float direction) const;
     bool HasGroundAhead(float direction) const;

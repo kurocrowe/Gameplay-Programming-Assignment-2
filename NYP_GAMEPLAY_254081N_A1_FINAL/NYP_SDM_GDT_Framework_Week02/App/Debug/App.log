@@ -1,11 +1,31 @@
-﻿  Scene2D.cpp
-C:\Users\OI HIROMI\Downloads\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2D.cpp(66,20): warning C4018: '<': signed/unsigned mismatch
-C:\Users\OI HIROMI\Downloads\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2D.cpp(959,20): warning C4018: '<': signed/unsigned mismatch
-C:\Users\OI HIROMI\Downloads\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2D.cpp(968,20): warning C4018: '<': signed/unsigned mismatch
-C:\Users\OI HIROMI\Downloads\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2D.cpp(1056,13): warning C4244: 'initializing': conversion from 'double' to 'int', possible loss of data
-C:\Users\OI HIROMI\Downloads\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2D.cpp(1059,13): warning C4244: 'initializing': conversion from 'double' to 'int', possible loss of data
-C:\Users\OI HIROMI\Downloads\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2D.cpp(1568,20): warning C4018: '<': signed/unsigned mismatch
-C:\Users\OI HIROMI\Downloads\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2D.cpp(1788,20): warning C4018: '<': signed/unsigned mismatch
-  App.vcxproj -> C:\Users\OI HIROMI\Downloads\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\Debug\App.exe
+﻿  Enemy2D.cpp
+  Beetle2D.cpp
+  Application.cpp
+  main.cpp
+  GUI_Scene2D.cpp
+  InventoryItem.cpp
+  InventoryManager.cpp
+  Map2D.cpp
+C:\Users\OI HIROMI\Documents\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Map2D.cpp(720,18): warning C4566: character represented by universal-character-name '\U0001F4A5' cannot be represented in the current code page (1252)
+  Physics2D.cpp
+  Player2D.cpp
+  Scene2.cpp
+C:\Users\OI HIROMI\Documents\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2.cpp(66,20): warning C4018: '<': signed/unsigned mismatch
+C:\Users\OI HIROMI\Documents\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2.cpp(313,20): warning C4018: '<': signed/unsigned mismatch
+C:\Users\OI HIROMI\Documents\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2.cpp(478,13): warning C4244: 'initializing': conversion from 'double' to 'int', possible loss of data
+C:\Users\OI HIROMI\Documents\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2.cpp(481,13): warning C4244: 'initializing': conversion from 'double' to 'int', possible loss of data
+C:\Users\OI HIROMI\Documents\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2.cpp(1174,20): warning C4018: '<': signed/unsigned mismatch
+  Scene2D.cpp
+C:\Users\OI HIROMI\Documents\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2D.cpp(66,20): warning C4018: '<': signed/unsigned mismatch
+C:\Users\OI HIROMI\Documents\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2D.cpp(959,20): warning C4018: '<': signed/unsigned mismatch
+C:\Users\OI HIROMI\Documents\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2D.cpp(968,20): warning C4018: '<': signed/unsigned mismatch
+C:\Users\OI HIROMI\Documents\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2D.cpp(1056,13): warning C4244: 'initializing': conversion from 'double' to 'int', possible loss of data
+C:\Users\OI HIROMI\Documents\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2D.cpp(1059,13): warning C4244: 'initializing': conversion from 'double' to 'int', possible loss of data
+C:\Users\OI HIROMI\Documents\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2D.cpp(1568,20): warning C4018: '<': signed/unsigned mismatch
+C:\Users\OI HIROMI\Documents\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\App\Source\Scene2D\Scene2D.cpp(1788,20): warning C4018: '<': signed/unsigned mismatch
+  SceneStart.cpp
+  Generating Code...
+LINK : warning LNK4098: defaultlib 'MSVCRT' conflicts with use of other libs; use /NODEFAULTLIB:library
+  App.vcxproj -> C:\Users\OI HIROMI\Documents\Gameplay-Programming-Assignment-2\NYP_GAMEPLAY_254081N_A1_FINAL\NYP_SDM_GDT_Framework_Week02\Debug\App.exe
   'pwsh.exe' is not recognized as an internal or external command,
   operable program or batch file.
